@@ -6,6 +6,7 @@ import { useDispatch } from "react-redux";
 import { openModal } from "../../features/modal/modalSlice";
 import { showAlert } from "../../features/alert/alertSlice";
 import ConfigContent from "../../components/ConfigContent";
+import ClockNavbar from "../ClockNavbar";
 
 export default function Navbar({ toggleSidebar }) {
   const [open, setOpen] = useState(false);
@@ -54,6 +55,8 @@ export default function Navbar({ toggleSidebar }) {
       </h1>
 
       <div className="ml-auto flex items-center gap-4 relative" ref={menuRef}>
+        <ClockNavbar />
+
         <ThemeToggle />
 
         <button onClick={() => setOpen(!open)} className="flex items-center focus:outline-none">

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login } from "../api/auth";
+import { login } from "@/api/auth";
 import { Mail, Lock } from "lucide-react";
-import ThemeToggle from "../components/ThemeToggle"; // 👈 importamos el toggle
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");

@@ -4,8 +4,8 @@ import Layout from "./components/layout/Layout";
 import Dashboard from "./pages/Dashboard";
 import Clientes from "./pages/Clientes";
 import PrivateRoute from "./routes/PrivateRoute";
-import Facturacion from "./pages/Facturacion";
 import LoginPage from "./pages/LoginPage";
+import Facturacion from "./pages/Facturacion";
 
 export default function App() {
   return (
