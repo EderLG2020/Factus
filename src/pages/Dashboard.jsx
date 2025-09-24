@@ -5,10 +5,9 @@ export default function Dashboard() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
       <p className="text-gray-600">
-        Bienvenido al sistema 🎉 Aquí puedes ver un resumen de tus módulos.
+        Bienvenido al sistema Aquí puedes ver un resumen de tus módulos.
       </p>
 
-      {/* Cards de navegación */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Link
           to="/clientes"

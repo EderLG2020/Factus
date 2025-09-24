@@ -1,12 +1,12 @@
-import { Users, FileText, FileMinus, LogOut } from "lucide-react";
+import { Users, FileText, FileMinus,Hash, LogOut } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 
 const modules = [
   { name: "Clientes", icon: Users, path: "/clientes" },
   { name: "Facturación", icon: FileText, path: "/facturacion" },
   { name: "Notas de crédito", icon: FileMinus, path: "/notas" },
+  { name: "Rango de numeraciòn", icon: Hash, path: "/RangeNumerationPage" },
 ];
-
 export default function Sidebar({ isOpen }) {
   const navigate = useNavigate();
 

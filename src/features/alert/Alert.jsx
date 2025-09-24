@@ -1,4 +1,3 @@
-// Alert.jsx
 import { useSelector, useDispatch } from "react-redux";
 import { useEffect } from "react";
 import { hideAlert } from "./alertSlice";

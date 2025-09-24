@@ -6,6 +6,7 @@ import Clientes from "./pages/Clientes";
 import PrivateRoute from "./routes/PrivateRoute";
 import LoginPage from "./pages/LoginPage";
 import Facturacion from "./pages/Facturacion";
+import RangeNumerationPage from "./pages/RangeNumerationPage";
 
 export default function App() {
   return (
@@ -42,6 +43,16 @@ export default function App() {
             <PrivateRoute>
               <Layout>
                 <Facturacion />
+              </Layout>
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/RangeNumerationPage"
+          element={
+            <PrivateRoute>
+              <Layout>
+                <RangeNumerationPage />
               </Layout>
             </PrivateRoute>
           }
