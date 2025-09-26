@@ -1,6 +1,5 @@
-// src/components/ThemeToggle.jsx
 import { Sun, Moon } from "lucide-react";
-import useTheme from "../hooks/useTheme";
+import useTheme from "@/hooks/useTheme";
 
 export default function ThemeToggle() {
   const { theme, setTheme } = useTheme();

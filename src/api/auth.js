@@ -1,4 +1,3 @@
-// src/api/auth.js
 import api from "./axios";
 
 const CLIENT_ID = import.meta.env.VITE_CLIENT_ID;

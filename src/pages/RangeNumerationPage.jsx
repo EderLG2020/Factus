@@ -6,21 +6,14 @@ import useNumberingRanges from "@/hooks/useNumberingRanges";
 import { useState } from "react";
 
 export default function RangeNumerationPage() {
-  const {
-    ranges,
-    pagination,
-    loading,
-    page,
-    setPage,
-    filters,
-    handleFilterChange,
-  } = useNumberingRanges({
-    id: "",
-    document: "",
-    resolution_number: "",
-    technical_key: "",
-    is_active: "",
-  });
+  const { ranges, pagination, loading, page, setPage, filters, handleFilterChange } =
+    useNumberingRanges({
+      id: "",
+      document: "",
+      resolution_number: "",
+      technical_key: "",
+      is_active: "",
+    });
 
   const [activeFilter, setActiveFilter] = useState(null);
 
@@ -79,7 +72,9 @@ export default function RangeNumerationPage() {
               <TableSpinner colSpan={8} text="Cargando rangos..." />
             ) : ranges.length === 0 ? (
               <tr>
-                <td colSpan="8" className="text-center py-4">No hay rangos</td>
+                <td colSpan="8" className="text-center py-4">
+                  No hay rangos
+                </td>
               </tr>
             ) : (
               ranges.map((range) => (
@@ -92,11 +87,7 @@ export default function RangeNumerationPage() {
                   <td className="px-4 py-2">{range.current}</td>
                   <td className="px-4 py-2">{range.is_active ? "Sí" : "No"}</td>
                   <td className="px-4 py-2 text-center">
-                    <RangeActionsMenu
-                      range={range}
-                      onEdit={handleEdit}
-                      onDelete={handleDelete}
-                    />
+                    <RangeActionsMenu range={range} onEdit={handleEdit} onDelete={handleDelete} />
                   </td>
                 </tr>
               ))

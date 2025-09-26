@@ -3,6 +3,10 @@ import BillActionsMenu from "../BillActionsMenu";
 import useBills from "@/hooks/useBills";
 import TableSpinner from "@/components/TableSpinner";
 import { useState } from "react";
+import { Plus } from "lucide-react";
+import { openModal } from "@/features/modal/modalSlice";
+import FacturaForm from "@/components/FacturaForm";
+import { useDispatch } from "react-redux";
 
 export default function BillsTable() {
   const { bills, pagination, loading, page, setPage, filters, handleFilterChange } = useBills({
@@ -15,9 +19,39 @@ export default function BillsTable() {
 
   const [activeFilter, setActiveFilter] = useState(null);
 
+  const dispatch = useDispatch();
+
+  const handleNuevaFactura = () => {
+    dispatch(
+      openModal({
+        title: "Nueva Factura",
+        size: "xl",
+        content: (
+          <FacturaForm
+            onSubmit={(data) => {
+              console.log("JSON a enviar:", data);
+              // aquí llamarías tu API
+            }}
+          />
+        ),
+        showActions: false,
+      })
+    );
+  };
+
   return (
     <div className="p-6">
-      <h1 className="text-xl font-bold mb-4"> Módulo de Facturación</h1>
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-xl font-bold">Módulo de Facturación</h1>
+
+        <button
+          onClick={handleNuevaFactura}
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 active:scale-95 transition"
+        >
+          <Plus size={18} />
+          Nueva Factura
+        </button>
+      </div>
 
       <div className="overflow-x-auto shadow rounded-lg">
         <table className="min-w-full border border-gray-200">

@@ -1,14 +1,33 @@
-import { Users, FileText, FileMinus,Hash, LogOut } from "lucide-react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Users, FileText, FileMinus, Hash, LogOut } from "lucide-react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
 const modules = [
-  { name: "Clientes", icon: Users, path: "/clientes" },
   { name: "Facturación", icon: FileText, path: "/facturacion" },
   { name: "Notas de crédito", icon: FileMinus, path: "/notas" },
   { name: "Rango de numeraciòn", icon: Hash, path: "/RangeNumerationPage" },
+  { name: "Tienda", icon: Hash, path: "/VirtualStorePage" },
+  {
+    name: "Gestión",
+    icon: Users,
+    children: [
+      { name: "Clientes", path: "/clientes" },
+      { name: "Productos", path: "/productos" },
+    ],
+  },
 ];
+
 export default function Sidebar({ isOpen }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [openMenus, setOpenMenus] = useState({}); // ⬅️ mover antes de toggleMenu
+
+  const toggleMenu = (name) => {
+    setOpenMenus((prev) => ({ ...prev, [name]: !prev[name] }));
+  };
+  const isChildActive = (children) => {
+    return children.some((child) => child.path === location.pathname);
+  };
 
   const handleLogout = () => {
     localStorage.removeItem("access_token");
@@ -26,38 +45,55 @@ export default function Sidebar({ isOpen }) {
     >
       <nav className="flex-1 p-5">
         {modules.map((item) => (
-          <NavLink
-            key={item.name}
-            to={item.path}
-            className={({ isActive }) =>
-              `relative group flex items-center gap-4 p-3 rounded-xl cursor-pointer mb-4 transition-all duration-300
-             ${
-               isActive
-                 ? "bg-gradient-to-r from-purple-500/60 to-pink-500/60 text-white shadow-lg hover:scale-105"
-                 : "text-gray-200 hover:bg-white/10 dark:hover:bg-white/20 hover:scale-105"
-             }`
-            }
-          >
-            {({ isActive }) => (
+          <div key={item.name} className="mb-2">
+            {item.children ? (
               <>
-                <item.icon
-                  size={22}
-                  className={isActive ? "text-gray-900 dark:text-white" : "text-gray-200"}
-                />
-                {isOpen && <span className="font-medium">{item.name}</span>}
+                <button
+                  onClick={() => toggleMenu(item.name)}
+                  className={`flex items-center gap-4 p-3 rounded-xl w-full text-gray-200 transition-all duration-300
+        hover:bg-white/10 dark:hover:bg-white/20
+        ${isChildActive(item.children) ? "bg-gradient-to-r from-purple-500/60 to-pink-500/60 text-white shadow-lg" : ""}
+      `}
+                >
+                  <item.icon size={22} />
+                  {isOpen && <span>{item.name}</span>}
+                </button>
 
-                {!isOpen && (
-                  <span
-                    className="absolute left-20 backdrop-blur-lg
-                      bg-white/20 dark:bg-gray-800/30 text-white text-xs font-medium rounded-xl px-3 py-1.5
-                      shadow-sm opacity-0 group-hover:opacity-100 transition-all duration-300"
-                  >
-                    {item.name}
-                  </span>
+                {openMenus[item.name] && (
+                  <div className="ml-6 mt-1">
+                    {item.children.map((child) => (
+                      <NavLink
+                        key={child.name}
+                        to={child.path}
+                        className={({ isActive }) =>
+                          `block p-2 rounded-lg text-gray-200 hover:bg-white/10 dark:hover:bg-white/20 ${
+                            isActive ? "bg-purple-500/50 text-white" : ""
+                          }`
+                        }
+                      >
+                        {isOpen && child.name}
+                      </NavLink>
+                    ))}
+                  </div>
                 )}
               </>
+            ) : (
+              <NavLink
+                to={item.path}
+                className={({ isActive }) =>
+                  `flex items-center gap-4 p-3 rounded-xl cursor-pointer mb-4 transition-all duration-300
+                    ${
+                      isActive
+                        ? "bg-gradient-to-r from-purple-500/60 to-pink-500/60 text-white shadow-lg hover:scale-105"
+                        : "text-gray-200 hover:bg-white/10 dark:hover:bg-white/20 hover:scale-105"
+                    }`
+                }
+              >
+                <item.icon size={22} />
+                {isOpen && <span>{item.name}</span>}
+              </NavLink>
             )}
-          </NavLink>
+          </div>
         ))}
       </nav>
 

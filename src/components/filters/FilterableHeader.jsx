@@ -26,9 +26,7 @@ export default function FilterableHeader({
       <div className="flex items-center gap-2">
         <span>{label}</span>
         <button
-          onClick={() =>
-            setActiveFilter(activeFilter === name ? null : name)
-          }
+          onClick={() => setActiveFilter(activeFilter === name ? null : name)}
           className="p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700"
         >
           <FiSearch className={`w-4 h-4 ${iconClass}`} />

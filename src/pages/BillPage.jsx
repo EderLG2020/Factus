@@ -4,16 +4,6 @@ import { getBillByCode } from "@/api/factureApi";
 export default function BillPage() {
   const [bill, setBill] = useState(null);
 
-  /**
-   * 
-   * https://api-sandbox.factus.com.co/v1/bills/show-bill/SETP990000493
-   * 
-   * curl -X GET "https://api-sandbox.factus.com.co/v1/bills/show-bill/SETP990000493" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5ZmQ0ODE2MC03MTFlLTQ4YmUtOGRiYS1hODczNjZhNjk5OWIiLCJqdGkiOiI2ZGIxYTVkYWIyZmY2YmNkMzVmMjk5MTUxMDcwYWI1NDM3Y2VlNzliMGIzMGUzMThlZDRiMmQ1MjNiYmU1OTY4ZTQ1OTk4M2IyZmNiZTcxYyIsImlhdCI6MTc1ODY4ODE5OC42NjYxOTUsIm5iZiI6MTc1ODY4ODE5OC42NjYxOTgsImV4cCI6MTc1ODY5MTc5OC42NTIyMzYsInN1YiI6IjMiLCJzY29wZXMiOltdfQ.nHOddfP0vOjOhc1vfqPd7jNpFkB7gZL7ftH7HGrHYG0MJckkLYVeHN_fS1wAKcxVgRLNlq8U7DHeKiCqmKweTDdaqj3PnvYrhTnbiafnFHhg_ReSVrv_vh-6AH8eT9IrvUkksHu3UQxdsW7BN5LXTJ-3AmCheGVWmFykom3XsvlxczimuhZw2ofhDq4UPP3_SqIX7SMkmvxzlARyi5pYhuR8M_uCV93gWe5C88u75S1QG2ckHo3VqGEKSNWajUJcdjQPUa6QUCbjDl0QWsk6I_uC1ImPIGlhj8SY9DTxlS_mvjdXJVYKOP-HIYHHN7n3ujkfaUJi1fRtPiidf8pJHBFuiLr_8c-18fpLJKHOlDkNDXPvmbY2TlcIkPAIvKdcuLPHcvWF9y26HM5tT9SqGW4q_kQa-VDe31pdQYX69iIm53bxf9zb2cmXsxt9H1DYMf-lHh0NDpu_MFc4Ml95CMvGXyvAlq2SNvZSISxnt9jX1PxCJ58TMPylAkm-jS6CiiEA-87GT079wLYc2aoGdRtzPvcaJNa4KNrdthGS8tYBps5UVgVqFlgMfGX_4I-F1siUB2sh0bhj6ov8v_RQLF3mzBvpQPaUs8y05F5xbq90cg17lO7FjIkPMHc5ZbMQIYt0Ki06ANtLPt4qcOp1_PsGMKD9sxgrU2kwZMM69VA
-   * 
-  */
-
   useEffect(() => {
     getBillByCode("SETP990000493")
       .then(setBill)

@@ -37,3 +37,5 @@ export const deleteNumberingRange = async (id) => {
   const { data } = await api.delete(`/v1/numbering-ranges/${id}`);
   return data.data;
 };
+
+

@@ -7,6 +7,8 @@ import PrivateRoute from "./routes/PrivateRoute";
 import LoginPage from "./pages/LoginPage";
 import Facturacion from "./pages/Facturacion";
 import RangeNumerationPage from "./pages/RangeNumerationPage";
+import VirtualStorePage from "./pages/VirtualStorePage";
+import ProductosPage from "./pages/ProductosPage";
 
 export default function App() {
   return (
@@ -58,7 +60,28 @@ export default function App() {
           }
         />
 
-        {/* Catch-all */}
+        <Route
+          path="/VirtualStorePage"
+          element={
+            <PrivateRoute>
+              <Layout>
+                <VirtualStorePage />
+              </Layout>
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/productos"
+          element={
+            <PrivateRoute>
+              <Layout>
+                <ProductosPage />
+              </Layout>
+            </PrivateRoute>
+          }
+        />
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

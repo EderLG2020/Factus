@@ -38,7 +38,7 @@ export default function useNumberingRanges(initialFilters = {}, perPage = 10) {
   }, [debouncedFilters]);
 
   const handleFilterChange = (e, name) => {
-    setFilters(prev => ({ ...prev, [name]: e.target.value }));
+    setFilters((prev) => ({ ...prev, [name]: e.target.value }));
   };
 
   return {
