@@ -1,85 +1,340 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { HiPlus } from "react-icons/hi";
+import data from "@/data/data.json";
+import { getNumberingRanges } from "@/api/factureApi";
 
 export default function FacturaForm({ onSubmit }) {
-  return hola;
-  // numbering_range_id -> updateNumberingRange de .@/api/factureApi y filtrar solo por id","document":,"prefix"
-  // reference_code   -> este codigo de genera unico es el prefix de arriba con la fecha en numero como 20250130
-  // payment_form -> esta en la data   "code_form_payment": [
-  //     {
-  //       "codigo":1	,
-  //       "description":"Pago de contado"
-  //     },
-  //     {
-  //       "codigo":2	,
-  //       "description":"Pago a crédito"
-  //     }
-  //  ],
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [items, setItems] = useState([]);
+  const [allowanceCharges, setAllowanceCharges] = useState([]);
+  const [paymentForm, setPaymentForm] = useState(data.code_form_payment[0]?.codigo || 1);
+  const [paymentMethod, setPaymentMethod] = useState(data.code_payment[0]?.codigo || 10);
+  const [numberingRanges, setNumberingRanges] = useState([]);
+  const [selectedNumberingRange, setSelectedNumberingRange] = useState(null);
 
-  // payment_method_code -> esta en la data   "code_payment":  [
-  // {
-  //   "codigo":10,
-  //   "name":"Efectivo"
-  // },
-  // {
-  //   "codigo":42,
-  //   "name":"Consignación"
-  // },
+  // Cargar rangos de numeración al montar el componente
+  useEffect(() => {
+  const fetchRanges = async () => {
+    try {
+      const response = await getNumberingRanges();
+      const ranges = response.data ? response.data : response; 
+      setNumberingRanges(ranges);
+      if (ranges.length > 0) setSelectedNumberingRange(ranges[0].id);
+    } catch (error) {
+      console.error("Error cargando rangos de numeración", error);
+    }
+  };
+  fetchRanges();
+}, []);
 
-  //  "customer" -> Es todo un array esta en la data pero al escribir por inpu debe listarme loss 5 primeros ya sea por nombre u identificacion y tambien un boton para crear nuevo customer pero eso dejalo solo agregas icono +
-  //     "customers": [
-  // {
-  //   "id": 1,
-  //   "identification": "123456789",
-  //   "dv": "3",
-  //   "company": "Enigma SAS",
-  //   "trade_name": "Enigma Labs",
-  //   "names": "Alan Turing",
-  //   "address": "calle 1 # 2-68",
-  //   "email": "alanturing@enigmasas.com",
-  //   "phone": "1234567890",
-  //   "legal_organization_id": "2",
-  //   "tribute_id": "21",
-  //   "identification_document_id": "3",
-  //   "municipality_id": "980"
-  // },
 
-  // items: aqui debe mostrar los item que recibio este componente tmabien debe tener un boton de añadir +  , en caso que reciba item sera lo siguiente
-  //         buyQuantity
-  // :
-  // 1
-  // code_reference
-  // :
-  // "SKU002"
-  // discount_rate
-  // :
-  // 0
-  // id
-  // :
-  // 2
-  // image
-  // :
-  // "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png"
-  // is_excluded
-  // :
-  // 0
-  // name
-  // :
-  // "Camiseta Premium Slim Fit Hombre"
-  // note
-  // :
-  // "Camiseta slim fit de manga larga, ligera y cómoda"
-  // price
-  // :
-  // 22300
-  // quantity
-  // :
-  // 259
-  // scheme_id
-  // :
-  // "0"
-  // tax_rate
-  // :
-  // "19.00"
+  const handleAddItem = () => {
+    setItems([
+      ...items,
+      {
+        id: null,
+        code_reference: "",
+        name: "",
+        quantity: 1,
+        buyQuantity: 1,
+        discount_rate: 0,
+        price: 0,
+        tax_rate: "19.00",
+        unit_measure_id: data.measurement_units[0]?.id || null,
+        standard_code_id: data.measurement_units[0]?.id || null,
+        is_excluded: 0,
+        tribute_id: data.tributes[0]?.id || null,
+      },
+    ]);
+  };
 
-  // de los cuales la imagen no tiene inportancia, tambien recibira el total
+  const handleItemChange = (index, field, value) => {
+    const newItems = [...items];
+    newItems[index][field] = value;
+
+    if (field === "code_reference") {
+      const selectedProduct = data.items.find((i) => i.code_reference === value);
+      if (selectedProduct) {
+        newItems[index] = {
+          ...newItems[index],
+          ...selectedProduct,
+          buyQuantity: 1,
+          unit_measure_id: data.measurement_units[0]?.id || null,
+          standard_code_id: data.measurement_units[0]?.id || null,
+          tribute_id: data.tributes[0]?.id || null,
+        };
+      }
+    }
+
+    setItems(newItems);
+  };
+
+  const handleAllowanceChange = (index, field, value) => {
+    const newCharges = [...allowanceCharges];
+    newCharges[index][field] = value;
+    setAllowanceCharges(newCharges);
+  };
+
+  const addAllowanceCharge = () => {
+    const activeConcept = data.code_recharge_descuent.find((c) => c.active);
+    if (!activeConcept) return;
+
+    setAllowanceCharges([
+      ...allowanceCharges,
+      {
+        concept_type: activeConcept.codigo,
+        is_surcharge: activeConcept.codigo.startsWith("0") ? false : true,
+        reason: activeConcept.Nombre,
+        base_amount: "0",
+        amount: "0",
+      },
+    ]);
+  };
+
+  const handleSubmit = () => {
+    const payload = {
+      customer: selectedCustomer,
+      items,
+      allowance_charges: allowanceCharges,
+      payment_form: paymentForm,
+      payment_method_code: paymentMethod,
+      numbering_range_id: selectedNumberingRange,
+      reference_code: `F-${Date.now()}`,
+    };
+    onSubmit(payload);
+  };
+
+  return (
+    <div className="p-6 space-y-6 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg shadow-md">
+
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <div className="flex items-center justify-between mb-1">
+            <label className="font-semibold">Cliente</label>
+            <button className="bg-blue-600 dark:bg-blue-500 text-white p-1 rounded" title="Nuevo Cliente">
+              <HiPlus className="w-4 h-4" />
+            </button>
+          </div>
+          <select
+            className="w-full border rounded p-2 bg-white dark:bg-gray-800"
+            value={selectedCustomer?.id || ""}
+            onChange={(e) => {
+              const customer = data.customers.find((c) => c.id === Number(e.target.value));
+              setSelectedCustomer(customer);
+            }}
+          >
+            <option value="">Seleccione un cliente</option>
+            {data.customers.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.names} - {c.identification}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Rango de numeración */}
+        <div>
+          <label className="font-semibold">Rango de numeración</label>
+          <select
+            className="w-full border rounded p-2 bg-white dark:bg-gray-800"
+            value={selectedNumberingRange || ""}
+            onChange={(e) => setSelectedNumberingRange(Number(e.target.value))}
+          >
+            {numberingRanges.map((range) => (
+              <option key={range.id} value={range.id}>
+                {range.document} ({range.prefix} {range.current})
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Items */}
+      <div>
+        <h3 className="font-bold mb-2">Productos / Servicios</h3>
+        <div className="grid grid-cols-12 gap-2 font-semibold border-b pb-1">
+          <span className="col-span-3">Código</span>
+          <span className="col-span-1">Cantidad</span>
+          <span className="col-span-1">Precio</span>
+          <span className="col-span-2">Unidad</span>
+          <span className="col-span-2">Tributo</span>
+          <span className="col-span-1"></span>
+        </div>
+
+        {items.map((item, index) => (
+          <div key={index} className="grid grid-cols-12 gap-2 items-center mb-2 border-b pb-1">
+            <select
+              className="col-span-2 border rounded p-1 bg-white dark:bg-gray-800"
+              value={item.code_reference}
+              onChange={(e) => handleItemChange(index, "code_reference", e.target.value)}
+            >
+              <option value="">Seleccione producto</option>
+              {data.items.map((p) => (
+                <option key={p.id} value={p.code_reference}>
+                  {p.code_reference} - {p.name}
+                </option>
+              ))}
+            </select>
+
+            <input type="hidden" className="col-span-3 border rounded p-1 bg-white dark:bg-gray-800" value={item.name} />
+
+            <input
+              type="number"
+              className="col-span-1 border rounded p-1 bg-white dark:bg-gray-800"
+              value={item.buyQuantity}
+              onChange={(e) => handleItemChange(index, "buyQuantity", Number(e.target.value))}
+            />
+
+            <input
+              type="number"
+              className="col-span-1 border rounded p-1 bg-white dark:bg-gray-800"
+              value={item.price}
+              onChange={(e) => handleItemChange(index, "price", Number(e.target.value))}
+            />
+
+            <select
+              className="col-span-2 border rounded p-1 bg-white dark:bg-gray-800"
+              value={item.unit_measure_id}
+              onChange={(e) => handleItemChange(index, "unit_measure_id", Number(e.target.value))}
+            >
+              {data.measurement_units.map((u) => (
+                <option key={u.id} value={u.id}>{u.name}</option>
+              ))}
+            </select>
+
+            <select
+              className="col-span-2 border rounded p-1 bg-white dark:bg-gray-800"
+              value={item.tribute_id}
+              onChange={(e) => handleItemChange(index, "tribute_id", Number(e.target.value))}
+            >
+              {data.tributes.map((t) => (
+                <option key={t.id} value={t.id}>{t.name}</option>
+              ))}
+            </select>
+
+            <button className="col-span-1 bg-green-500 dark:bg-green-400 text-white rounded p-1" onClick={handleAddItem}>
+              <HiPlus />
+            </button>
+          </div>
+        ))}
+
+        <button
+          className="flex items-center gap-1 mt-2 bg-green-600 dark:bg-green-500 text-white p-2 rounded"
+          onClick={handleAddItem}
+        >
+          <HiPlus /> Añadir Producto
+        </button>
+      </div>
+
+      <div className="mt-6">
+        <h3 className="font-bold mb-2">Descuentos / Recargos / Propina</h3>
+
+        <button
+          className="flex items-center gap-1 mb-2 bg-yellow-500 dark:bg-yellow-400 text-white p-2 rounded"
+          onClick={addAllowanceCharge}
+        >
+          <HiPlus /> Añadir
+        </button>
+
+        {allowanceCharges.map((ac, index) => (
+          <div key={index} className="grid grid-cols-5 gap-2 mb-2 items-center">
+            <div className="flex flex-col">
+              <label className="text-sm font-semibold">Concepto</label>
+              <select
+                className="border rounded p-1 bg-white dark:bg-gray-800"
+                value={ac.concept_type}
+                onChange={(e) => handleAllowanceChange(index, "concept_type", e.target.value)}
+              >
+                {data.code_recharge_descuent.map((c) => (
+                  <option key={c.codigo} value={c.codigo} disabled={!c.active}>
+                    {c.Nombre}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-col items-start">
+              <label className="text-sm font-semibold">Recargo</label>
+              <input
+                type="checkbox"
+                checked={ac.is_surcharge}
+                onChange={(e) => handleAllowanceChange(index, "is_surcharge", e.target.checked)}
+              />
+            </div>
+
+            <div className="flex flex-col">
+              <label className="text-sm font-semibold">Razón</label>
+              <input
+                type="text"
+                className="border rounded p-1 bg-white dark:bg-gray-800"
+                placeholder="Razón"
+                value={ac.reason}
+                onChange={(e) => handleAllowanceChange(index, "reason", e.target.value)}
+              />
+            </div>
+
+            <div className="flex flex-col">
+              <label className="text-sm font-semibold">Base</label>
+              <input
+                type="number"
+                className="border rounded p-1 bg-white dark:bg-gray-800"
+                placeholder="Base"
+                value={ac.base_amount}
+                onChange={(e) => handleAllowanceChange(index, "base_amount", e.target.value)}
+              />
+            </div>
+
+            <div className="flex flex-col">
+              <label className="text-sm font-semibold">Monto</label>
+              <input
+                type="number"
+                className="border rounded p-1 bg-white dark:bg-gray-800"
+                placeholder="Monto"
+                value={ac.amount}
+                onChange={(e) => handleAllowanceChange(index, "amount", e.target.value)}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 mt-4">
+        <div>
+          <label className="font-semibold">Forma de pago</label>
+          <select
+            className="border rounded p-2 w-full bg-white dark:bg-gray-800"
+            value={paymentForm}
+            onChange={(e) => setPaymentForm(Number(e.target.value))}
+          >
+            {data.code_form_payment.map((f) => (
+              <option key={f.codigo} value={f.codigo}>
+                {f.description}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="font-semibold">Método de pago</label>
+          <select
+            className="border rounded p-2 w-full bg-white dark:bg-gray-800"
+            value={paymentMethod}
+            onChange={(e) => setPaymentMethod(Number(e.target.value))}
+          >
+            {data.code_payment.map((f) => (
+              <option key={f.codigo} value={f.codigo}>
+                {f.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <button
+        onClick={handleSubmit}
+        className="bg-blue-600 dark:bg-blue-500 text-white p-2 rounded mt-4 w-full"
+      >
+        Generar Factura
+      </button>
+    </div>
+  );
 }

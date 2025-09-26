@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { openModal } from "@/features/modal/modalSlice";
 import FacturaForm from "@/components/FacturaForm";
+import data from "@/data/data";
 import { useDispatch } from "react-redux";
 
 export default function BillsTable() {
@@ -28,11 +29,18 @@ export default function BillsTable() {
         size: "xl",
         content: (
           <FacturaForm
+            products={[]}
+            customersData={data.customers}
+            measurement_units={data.measurement_units}
+            tributes={data.tributes}
+            code_form_payment={data.code_form_payment}
+            code_payment={data.code_payment}
+            code_recharge_descuent={data.code_recharge_descuent}
             onSubmit={(data) => {
               console.log("JSON a enviar:", data);
-              // aquí llamarías tu API
             }}
           />
+
         ),
         showActions: false,
       })

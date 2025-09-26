@@ -132,110 +132,7 @@
     }
   ],
 
-  "tributes":[
-        {
-            "id": 1,
-            "code": "01",
-            "name": "IVA",
-            "description": "Impuesto sobre la Ventas"
-        },
-        {
-            "id": 2,
-            "code": "02",
-            "name": "IC",
-            "description": "Impuesto al Consumo Departamental Nominal"
-        },
-        {
-            "id": 3,
-            "code": "03",
-            "name": "ICA",
-            "description": "Impuesto de Industria, Comercio y Aviso"
-        },
-        {
-            "id": 4,
-            "code": "04",
-            "name": "INC",
-            "description": "Impuesto Nacional al Consumo"
-        },
-        {
-            "id": 5,
-            "code": "05",
-            "name": "ReteIVA",
-            "description": "Retención sobre el IVA"
-        },
-        {
-            "id": 6,
-            "code": "06",
-            "name": "ReteRenta",
-            "description": "Retención sobre renta"
-        },
-        {
-            "id": 7,
-            "code": "07",
-            "name": "ReteICA",
-            "description": "Retención sobre el ICA"
-        },
-        {
-            "id": 8,
-            "code": "08",
-            "name": "IC Porcentual",
-            "description": "Impuesto al Consumo Departamental Porcentual"
-        },
-        {
-            "id": 9,
-            "code": "20",
-            "name": "FtoHorticultura",
-            "description": "Cuota de Fomento Hortifrutícula"
-        },
-        {
-            "id": 10,
-            "code": "21",
-            "name": "Timbre",
-            "description": "Impuesto de Timbre"
-        },
-        {
-            "id": 11,
-            "code": "22",
-            "name": "INC Bolsas",
-            "description": "Impuesto Nacional al Consumo de Bolsa Plástica"
-        },
-        {
-            "id": 12,
-            "code": "23",
-            "name": "INCarbono",
-            "description": "Impuesto Nacional del Carbono"
-        },
-        {
-            "id": 13,
-            "code": "24",
-            "name": "INCarbono",
-            "description": "Impuesto Nacional del Carbono"
-        },
-        {
-            "id": 14,
-            "code": "24",
-            "name": "INCombustibles",
-            "description": "Impuesto Nacional a los Combustibles"
-        },
-        {
-            "id": 15,
-            "code": "25",
-            "name": "Sobretasa Combustibles",
-            "description": "Sobretasa a los combustibles"
-        },
-        {
-            "id": 16,
-            "code": "26",
-            "name": "Sordicom",
-            "description": "Contribución minoristas (Combustibles)"
-        },
-        {
-            "id": 17,
-            "code": "30",
-            "name": "IC Datos",
-            "description": "Impuesto al Consumo de Datos"
-        }
-    ],
+
 
   "code_recharge_descuent": [
     {
@@ -282,24 +179,6 @@
     }
   ],
 
-  "code_product_identification": [
-    {
-      "id": 1,
-      "description": "Estándar de adopción del contribuyente"
-    },
-    {
-      "id": 2,
-      "description": "UNSPSC"
-    },
-    {
-      "id": 3,
-      "description": "Partida Arancelaria"
-    },
-    {
-      "id": 4,
-      "description": "GTIN"
-    }
-  ],
 
   "customers": [
     {
@@ -634,6 +513,164 @@
     }
   ],
 
+  "tributes":[
+        {
+            "id": 1,
+            "code": "01",
+            "name": "IVA",
+            "description": "Impuesto sobre la Ventas"
+        },
+        {
+            "id": 2,
+            "code": "02",
+            "name": "IC",
+            "description": "Impuesto al Consumo Departamental Nominal"
+        },
+        {
+            "id": 3,
+            "code": "03",
+            "name": "ICA",
+            "description": "Impuesto de Industria, Comercio y Aviso"
+        },
+        {
+            "id": 4,
+            "code": "04",
+            "name": "INC",
+            "description": "Impuesto Nacional al Consumo"
+        },
+        {
+            "id": 5,
+            "code": "05",
+            "name": "ReteIVA",
+            "description": "Retención sobre el IVA"
+        },
+        {
+            "id": 6,
+            "code": "06",
+            "name": "ReteRenta",
+            "description": "Retención sobre renta"
+        },
+        {
+            "id": 7,
+            "code": "07",
+            "name": "ReteICA",
+            "description": "Retención sobre el ICA"
+        },
+        {
+            "id": 8,
+            "code": "08",
+            "name": "IC Porcentual",
+            "description": "Impuesto al Consumo Departamental Porcentual"
+        },
+        {
+            "id": 9,
+            "code": "20",
+            "name": "FtoHorticultura",
+            "description": "Cuota de Fomento Hortifrutícula"
+        },
+        {
+            "id": 10,
+            "code": "21",
+            "name": "Timbre",
+            "description": "Impuesto de Timbre"
+        },
+        {
+            "id": 11,
+            "code": "22",
+            "name": "INC Bolsas",
+            "description": "Impuesto Nacional al Consumo de Bolsa Plástica"
+        },
+        {
+            "id": 12,
+            "code": "23",
+            "name": "INCarbono",
+            "description": "Impuesto Nacional del Carbono"
+        },
+        {
+            "id": 13,
+            "code": "24",
+            "name": "INCarbono",
+            "description": "Impuesto Nacional del Carbono"
+        },
+        {
+            "id": 14,
+            "code": "24",
+            "name": "INCombustibles",
+            "description": "Impuesto Nacional a los Combustibles"
+        },
+        {
+            "id": 15,
+            "code": "25",
+            "name": "Sobretasa Combustibles",
+            "description": "Sobretasa a los combustibles"
+        },
+        {
+            "id": 16,
+            "code": "26",
+            "name": "Sordicom",
+            "description": "Contribución minoristas (Combustibles)"
+        },
+        {
+            "id": 17,
+            "code": "30",
+            "name": "IC Datos",
+            "description": "Impuesto al Consumo de Datos"
+        }
+    ],
+
+  "code_product_identification": [
+    {
+      "id": 1,
+      "description": "Estándar de adopción del contribuyente"
+    },
+    {
+      "id": 2,
+      "description": "UNSPSC"
+    },
+    {
+      "id": 3,
+      "description": "Partida Arancelaria"
+    },
+    {
+      "id": 4,
+      "description": "GTIN"
+    }
+  ],
+
+
+    "measurement_units":[
+        {
+            "id": 70,
+            "code": "94",
+            "name": "unidad"
+        },
+        {
+            "id": 414,
+            "code": "KGM",
+            "name": "kilogramo"
+        },
+        {
+            "id": 449,
+            "code": "LBR",
+            "name": "libra"
+        },
+        {
+            "id": 499,
+            "code": "MLT",
+            "name": "mililitro"
+        },
+        {
+            "id": 512,
+            "code": "MTR",
+            "name": "metro"
+        },
+        {
+            "id": 874,
+            "code": "GLL",
+            "name": "galón"
+        }
+    ]
+    ,
   "items": [
     {
       "id": 1,
@@ -786,7 +823,7 @@
       "name": "Disco Duro Gaming WD 4TB",
       "quantity": 400,
       "discount_rate": 0,
-      "price": 114000,
+      "price": 10,
       "tax_rate": "19.00",
       "is_excluded": 0,
       "image": "https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_t.png"
@@ -838,7 +875,7 @@
       "name": "Chaqueta Moto Mujer",
       "quantity": 340,
       "discount_rate": 0,
-      "price": 29950,
+      "price": 299,
       "tax_rate": "19.00",
       "is_excluded": 0,
       "image": "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_t.png"
@@ -8878,38 +8915,7 @@
       "code": "ZW",
       "name": "Zimbabue"
     }
-  ],
+  ]
   
-  "measurement_units":[
-        {
-            "id": 70,
-            "code": "94",
-            "name": "unidad"
-        },
-        {
-            "id": 414,
-            "code": "KGM",
-            "name": "kilogramo"
-        },
-        {
-            "id": 449,
-            "code": "LBR",
-            "name": "libra"
-        },
-        {
-            "id": 499,
-            "code": "MLT",
-            "name": "mililitro"
-        },
-        {
-            "id": 512,
-            "code": "MTR",
-            "name": "metro"
-        },
-        {
-            "id": 874,
-            "code": "GLL",
-            "name": "galón"
-        }
-    ]
+
 }
