@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { HiPlus } from "react-icons/hi";
 import data from "@/data/data.json";
 import { getNumberingRanges, createFacture } from "@/api/factureApi";
+import FacturaSuccess from "./FacturaSuccess";
+import { openModal,closeModal } from "@/features/modal/modalSlice";
+import { useDispatch } from "react-redux";
 
 export default function FacturaForm() {
   const [selectedCustomer, setSelectedCustomer] = useState(null);
@@ -11,6 +14,7 @@ export default function FacturaForm() {
   const [paymentMethod, setPaymentMethod] = useState(data.code_payment[0]?.codigo || 10);
   const [numberingRanges, setNumberingRanges] = useState([]);
   const [selectedNumberingRange, setSelectedNumberingRange] = useState(null);
+const dispatch = useDispatch();
 
   useEffect(() => {
     const fetchRanges = async () => {
@@ -94,11 +98,10 @@ export default function FacturaForm() {
 
   const handleSubmit = async () => {
     const payload = {
-      document: "01", // Factura electrónica
+      document: "01",
       numbering_range_id: selectedNumberingRange,
       reference_code: `fact0022025`,
       observation: "",
-      // payment_form: paymentForm,
       payment_method_code: paymentMethod,
       customer: {
         identification: selectedCustomer?.identification,
@@ -135,8 +138,21 @@ export default function FacturaForm() {
 
     try {
       const response = await createFacture(payload);
-      console.log("✅ Factura creada:", response);
-      alert("Factura creada con éxito 🚀");
+      console.log("✅ Factura creada response:", response);
+       dispatch(closeModal());
+       dispatch(
+        openModal({
+          title: "Factura creada",
+          size: "lg",
+          content: (
+            <FacturaSuccess
+              bill={response}
+              onViewDetail={(bill) => console.log("Detalle factura", bill)}
+            />
+          ),
+          showActions: false,
+        })
+      );
     } catch (error) {
       console.error("❌ Error creando factura:", error);
       alert("Error al crear la factura");

@@ -18,6 +18,51 @@ export const createFacture = async (payload = {}) => {
   return data.data;
 };
 
+// Descargar PDF
+export const downloadBillPDF = async (number) => {
+  const { data } = await api.get(`/v1/bills/download-pdf/${number}`);
+  const { file_name, pdf_base_64_encoded } = data.data;
+
+  const byteCharacters = atob(pdf_base_64_encoded);
+  const byteNumbers = new Array(byteCharacters.length);
+  for (let i = 0; i < byteCharacters.length; i++) {
+    byteNumbers[i] = byteCharacters.charCodeAt(i);
+  }
+  const byteArray = new Uint8Array(byteNumbers);
+  const blob = new Blob([byteArray], { type: "application/pdf" });
+
+  const url = window.URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.setAttribute("download", `${file_name}.pdf`);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+};
+
+// Descargar XML
+export const downloadBillXML = async (number) => {
+  const { data } = await api.get(`/v1/bills/download-xml/${number}`);
+  const { file_name, xml_base_64_encoded } = data.data;
+
+  const byteCharacters = atob(xml_base_64_encoded);
+  const byteNumbers = new Array(byteCharacters.length);
+  for (let i = 0; i < byteCharacters.length; i++) {
+    byteNumbers[i] = byteCharacters.charCodeAt(i);
+  }
+  const byteArray = new Uint8Array(byteNumbers);
+  const blob = new Blob([byteArray], { type: "application/xml" });
+
+  const url = window.URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.setAttribute("download", `${file_name}.xml`);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+};
 // Numbering Ranges
 export const getNumberingRanges = async (params = {}) => {
   const { data } = await api.get("/v1/numbering-ranges", { params });

@@ -37,7 +37,7 @@ export default function BillsTable() {
             code_payment={data.code_payment}
             code_recharge_descuent={data.code_recharge_descuent}
             onSubmit={(data) => {
-              console.log("JSON a enviar:", data);
+              console.log("JSON a enviar: a ", data);
             }}
           />
         ),
