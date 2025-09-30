@@ -34,7 +34,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
       try {
-        const data = await refreshToken(); 
+        const data = await refreshToken();
         if (data?.access_token) {
           originalRequest.headers.Authorization = `Bearer ${data.access_token}`;
           console.log("Se refrescó el token: ", Date.now(), " : ", originalRequest);

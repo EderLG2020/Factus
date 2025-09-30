@@ -132,8 +132,6 @@
     }
   ],
 
-
-
   "code_recharge_descuent": [
     {
       "codigo": "00",
@@ -179,6 +177,23 @@
     }
   ],
 
+  "identification_standart_product": [{
+      "id": 1,
+      "nombre": "Estándar de adopción del contribuyente"
+    },
+    {
+      "id": 2,
+      "nombre": "UNSPSC"
+    },
+    {
+      "id": 3,
+      "nombre": "Partida Arancelaria"
+    },
+    {
+      "id": 4,
+      "nombre": "GTIN"
+    }
+  ],
 
   "customers": [
     {
@@ -207,7 +222,7 @@
       "email": "ada@computing.com",
       "phone": "9876543210",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -222,7 +237,7 @@
       "email": "alan@techsol.com",
       "phone": "3001111111",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -237,7 +252,7 @@
       "email": "ada@computing.com",
       "phone": "9876543210",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -252,7 +267,7 @@
       "email": "grace@innova.com",
       "phone": "3002222222",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -267,7 +282,7 @@
       "email": "tim@softworks.com",
       "phone": "3003333333",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -282,7 +297,7 @@
       "email": "linus@datatech.com",
       "phone": "3004444444",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -297,7 +312,7 @@
       "email": "barbara@quantum.com",
       "phone": "3005555555",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -312,7 +327,7 @@
       "email": "donald@cybertech.com",
       "phone": "3006666666",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -327,7 +342,7 @@
       "email": "margaret@neuralsoft.com",
       "phone": "3007777777",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -342,7 +357,7 @@
       "email": "john@aisolutions.com",
       "phone": "3008888888",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -357,7 +372,7 @@
       "email": "ken@logicsoft.com",
       "phone": "3009999999",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -372,7 +387,7 @@
       "email": "edsger@byteworks.com",
       "phone": "3010000001",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -387,7 +402,7 @@
       "email": "steve@megasoft.com",
       "phone": "3010000002",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -402,7 +417,7 @@
       "email": "bill@opentech.com",
       "phone": "3010000003",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -417,7 +432,7 @@
       "email": "dennis@codefactory.com",
       "phone": "3010000004",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -432,7 +447,7 @@
       "email": "robert@algoworks.com",
       "phone": "3010000005",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -447,7 +462,7 @@
       "email": "john@softbrains.com",
       "phone": "3010000006",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -462,7 +477,7 @@
       "email": "evan@netsolutions.com",
       "phone": "3010000007",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -477,7 +492,7 @@
       "email": "larry@cloudware.com",
       "phone": "3010000008",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -492,7 +507,7 @@
       "email": "sergey@nextgensoft.com",
       "phone": "3010000009",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     },
@@ -507,116 +522,116 @@
       "email": "mark@aiworks.com",
       "phone": "3010000010",
       "legal_organization_id": "1",
-      "tribute_id": "22",
+      "tribute_id": "21",
       "identification_document_id": "4",
       "municipality_id": "981"
     }
   ],
 
-  "tributes":[
-        {
-            "id": 1,
-            "code": "01",
-            "name": "IVA",
-            "description": "Impuesto sobre la Ventas"
-        },
-        {
-            "id": 2,
-            "code": "02",
-            "name": "IC",
-            "description": "Impuesto al Consumo Departamental Nominal"
-        },
-        {
-            "id": 3,
-            "code": "03",
-            "name": "ICA",
-            "description": "Impuesto de Industria, Comercio y Aviso"
-        },
-        {
-            "id": 4,
-            "code": "04",
-            "name": "INC",
-            "description": "Impuesto Nacional al Consumo"
-        },
-        {
-            "id": 5,
-            "code": "05",
-            "name": "ReteIVA",
-            "description": "Retención sobre el IVA"
-        },
-        {
-            "id": 6,
-            "code": "06",
-            "name": "ReteRenta",
-            "description": "Retención sobre renta"
-        },
-        {
-            "id": 7,
-            "code": "07",
-            "name": "ReteICA",
-            "description": "Retención sobre el ICA"
-        },
-        {
-            "id": 8,
-            "code": "08",
-            "name": "IC Porcentual",
-            "description": "Impuesto al Consumo Departamental Porcentual"
-        },
-        {
-            "id": 9,
-            "code": "20",
-            "name": "FtoHorticultura",
-            "description": "Cuota de Fomento Hortifrutícula"
-        },
-        {
-            "id": 10,
-            "code": "21",
-            "name": "Timbre",
-            "description": "Impuesto de Timbre"
-        },
-        {
-            "id": 11,
-            "code": "22",
-            "name": "INC Bolsas",
-            "description": "Impuesto Nacional al Consumo de Bolsa Plástica"
-        },
-        {
-            "id": 12,
-            "code": "23",
-            "name": "INCarbono",
-            "description": "Impuesto Nacional del Carbono"
-        },
-        {
-            "id": 13,
-            "code": "24",
-            "name": "INCarbono",
-            "description": "Impuesto Nacional del Carbono"
-        },
-        {
-            "id": 14,
-            "code": "24",
-            "name": "INCombustibles",
-            "description": "Impuesto Nacional a los Combustibles"
-        },
-        {
-            "id": 15,
-            "code": "25",
-            "name": "Sobretasa Combustibles",
-            "description": "Sobretasa a los combustibles"
-        },
-        {
-            "id": 16,
-            "code": "26",
-            "name": "Sordicom",
-            "description": "Contribución minoristas (Combustibles)"
-        },
-        {
-            "id": 17,
-            "code": "30",
-            "name": "IC Datos",
-            "description": "Impuesto al Consumo de Datos"
-        }
-    ],
+  "tributes": [
+    {
+      "id": 1,
+      "code": "01",
+      "name": "IVA",
+      "description": "Impuesto sobre la Ventas"
+    },
+    {
+      "id": 2,
+      "code": "02",
+      "name": "IC",
+      "description": "Impuesto al Consumo Departamental Nominal"
+    },
+    {
+      "id": 3,
+      "code": "03",
+      "name": "ICA",
+      "description": "Impuesto de Industria, Comercio y Aviso"
+    },
+    {
+      "id": 4,
+      "code": "04",
+      "name": "INC",
+      "description": "Impuesto Nacional al Consumo"
+    },
+    {
+      "id": 5,
+      "code": "05",
+      "name": "ReteIVA",
+      "description": "Retención sobre el IVA"
+    },
+    {
+      "id": 6,
+      "code": "06",
+      "name": "ReteRenta",
+      "description": "Retención sobre renta"
+    },
+    {
+      "id": 7,
+      "code": "07",
+      "name": "ReteICA",
+      "description": "Retención sobre el ICA"
+    },
+    {
+      "id": 8,
+      "code": "08",
+      "name": "IC Porcentual",
+      "description": "Impuesto al Consumo Departamental Porcentual"
+    },
+    {
+      "id": 9,
+      "code": "20",
+      "name": "FtoHorticultura",
+      "description": "Cuota de Fomento Hortifrutícula"
+    },
+    {
+      "id": 10,
+      "code": "21",
+      "name": "Timbre",
+      "description": "Impuesto de Timbre"
+    },
+    {
+      "id": 11,
+      "code": "22",
+      "name": "INC Bolsas",
+      "description": "Impuesto Nacional al Consumo de Bolsa Plástica"
+    },
+    {
+      "id": 12,
+      "code": "23",
+      "name": "INCarbono",
+      "description": "Impuesto Nacional del Carbono"
+    },
+    {
+      "id": 13,
+      "code": "24",
+      "name": "INCarbono",
+      "description": "Impuesto Nacional del Carbono"
+    },
+    {
+      "id": 14,
+      "code": "24",
+      "name": "INCombustibles",
+      "description": "Impuesto Nacional a los Combustibles"
+    },
+    {
+      "id": 15,
+      "code": "25",
+      "name": "Sobretasa Combustibles",
+      "description": "Sobretasa a los combustibles"
+    },
+    {
+      "id": 16,
+      "code": "26",
+      "name": "Sordicom",
+      "description": "Contribución minoristas (Combustibles)"
+    },
+    {
+      "id": 17,
+      "code": "30",
+      "name": "IC Datos",
+      "description": "Impuesto al Consumo de Datos"
+    }
+  ],
 
   "code_product_identification": [
     {
@@ -637,40 +652,38 @@
     }
   ],
 
-
-    "measurement_units":[
-        {
-            "id": 70,
-            "code": "94",
-            "name": "unidad"
-        },
-        {
-            "id": 414,
-            "code": "KGM",
-            "name": "kilogramo"
-        },
-        {
-            "id": 449,
-            "code": "LBR",
-            "name": "libra"
-        },
-        {
-            "id": 499,
-            "code": "MLT",
-            "name": "mililitro"
-        },
-        {
-            "id": 512,
-            "code": "MTR",
-            "name": "metro"
-        },
-        {
-            "id": 874,
-            "code": "GLL",
-            "name": "galón"
-        }
-    ]
-    ,
+  "measurement_units": [
+    {
+      "id": 70,
+      "code": "94",
+      "name": "unidad"
+    },
+    {
+      "id": 414,
+      "code": "KGM",
+      "name": "kilogramo"
+    },
+    {
+      "id": 449,
+      "code": "LBR",
+      "name": "libra"
+    },
+    {
+      "id": 499,
+      "code": "MLT",
+      "name": "mililitro"
+    },
+    {
+      "id": 512,
+      "code": "MTR",
+      "name": "metro"
+    },
+    {
+      "id": 874,
+      "code": "GLL",
+      "name": "galón"
+    }
+  ],
   "items": [
     {
       "id": 1,
@@ -8916,6 +8929,4 @@
       "name": "Zimbabue"
     }
   ]
-  
-
 }

@@ -12,6 +12,12 @@ export const getBills = async (params = {}) => {
   return data.data;
 };
 
+// Crear factura
+export const createFacture = async (payload = {}) => {
+  const { data } = await api.post("/v1/bills/validate", payload);
+  return data.data;
+};
+
 // Numbering Ranges
 export const getNumberingRanges = async (params = {}) => {
   const { data } = await api.get("/v1/numbering-ranges", { params });
@@ -37,5 +43,3 @@ export const deleteNumberingRange = async (id) => {
   const { data } = await api.delete(`/v1/numbering-ranges/${id}`);
   return data.data;
 };
-
-

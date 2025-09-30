@@ -40,7 +40,6 @@ export default function BillsTable() {
               console.log("JSON a enviar:", data);
             }}
           />
-
         ),
         showActions: false,
       })
