@@ -9,6 +9,7 @@ import Facturacion from "./pages/Facturacion";
 import RangeNumerationPage from "./pages/RangeNumerationPage";
 import VirtualStorePage from "./pages/VirtualStorePage";
 import ProductosPage from "./pages/ProductosPage";
+import NoteCreditPage from "./pages/NoteCreditPage";
 
 export default function App() {
   return (
@@ -83,7 +84,7 @@ export default function App() {
         />
 
 
-        {/* <Route
+        <Route
           path="/notecredit"
           element={
             <PrivateRoute>
@@ -92,7 +93,7 @@ export default function App() {
               </Layout>
             </PrivateRoute>
           }
-        /> */}
+        />
 
 
         <Route path="*" element={<Navigate to="/" replace />} />

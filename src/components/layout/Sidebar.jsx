@@ -4,7 +4,7 @@ import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
 const modules = [
   { name: "Facturación", icon: FileText, path: "/facturacion" },
-  { name: "Notas de crédito", icon: FileMinus, path: "/notas" },
+  { name: "Notas de crédito", icon: FileMinus, path: "/notecredit" },
   { name: "Rango de numeraciòn", icon: Hash, path: "/RangeNumerationPage" },
   { name: "Tienda", icon: Hash, path: "/VirtualStorePage" },
   {

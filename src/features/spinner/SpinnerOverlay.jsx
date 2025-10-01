@@ -2,7 +2,7 @@
 // src/components/SpinnerOverlay.jsx
 import { useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
-import Spinner from "./Spinner";
+import SpinnerBig from "./SpinnerBig";
 
 export default function SpinnerOverlay() {
   const { show, message } = useSelector((state) => state.loading);
@@ -17,7 +17,7 @@ export default function SpinnerOverlay() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <Spinner size="lg" color="white" />
+          <SpinnerBig size="lg" color="white" />
           <p className="mt-4 text-white text-lg font-medium">{message}</p>
         </motion.div>
       )}
