@@ -177,7 +177,8 @@
     }
   ],
 
-  "identification_standart_product": [{
+  "identification_standart_product": [
+    {
       "id": 1,
       "nombre": "Estándar de adopción del contribuyente"
     },
@@ -303,14 +304,14 @@
     },
     {
       "id": 6,
-      "identification": "100000006",
+      "identification": "76589534",
       "dv": "6",
       "company": "Quantum Inc",
       "trade_name": "Quantum",
-      "names": "Barbara Liskov",
+      "names": "Eder Nexon",
       "address": "Calle 6 # 60-30",
-      "email": "barbara@quantum.com",
-      "phone": "3005555555",
+      "email": "ederlg2021@gmail.com",
+      "phone": "932375676",
       "legal_organization_id": "1",
       "tribute_id": "21",
       "identification_document_id": "4",

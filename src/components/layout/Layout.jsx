@@ -8,7 +8,7 @@ export default function Layout({ children }) {
   return (
     <div
       className="h-screen w-screen overflow-hidden transition-colors duration-500
-        bg-cover bg-center bg-no-repeat flex relative"
+        bg-cover bg-center bg-no-repeat flex relative select-none"
       style={{ backgroundImage: "url('./satoru.webp')" }}
     >
       {/* Sidebar fijo */}
@@ -16,18 +16,15 @@ export default function Layout({ children }) {
         <Sidebar isOpen={isSidebarOpen} />
       </div>
 
-      {/* Contenedor principal */}
       <div className="flex flex-col flex-1 h-full">
-        {/* Navbar (ocupa solo el espacio restante, respeta sidebar) */}
         <div className="sticky top-0 z-50">
           <Navbar toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
         </div>
 
-        {/* Main debajo */}
         <main
-          className="flex-1 overflow-y-auto p-6 
+          className="flex-1 overflow-y-auto px-6 
             bg-white dark:bg-slate-900 dark:text-white  
-            transition-colors duration-500"
+            transition-colors duration-500 select-none"
         >
           {children}
         </main>

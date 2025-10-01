@@ -1,12 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  isOpen: false,
-  title: "",
-  content: null,
-  size: "md", // sm | md | lg | xl
-  onConfirm: null,
-  showActions: false,
+  modals: [], // Array de modales apilados
 };
 
 const modalSlice = createSlice({
@@ -14,18 +9,28 @@ const modalSlice = createSlice({
   initialState,
   reducers: {
     openModal: (state, action) => {
-      state.isOpen = true;
-      state.title = action.payload.title || "";
-      state.content = action.payload.content || null;
-      state.size = action.payload.size || "md";
-      state.onConfirm = action.payload.onConfirm || null;
-      state.showActions = action.payload.showActions || false;
+      state.modals.push({
+        title: action.payload.title || "",
+        content: action.payload.content || null,
+        size: action.payload.size || "md",
+        onConfirm: action.payload.onConfirm || null,
+        showActions: action.payload.showActions || false,
+        order: action.payload.order || state.modals.length,
+      });
     },
-    closeModal: (state) => {
-      Object.assign(state, initialState); // resetea todo
+    closeModal: (state, action) => {
+      const targetOrder = action.payload?.order;
+      if (targetOrder !== undefined) {
+        state.modals = state.modals.filter((m) => m.order !== targetOrder);
+      } else {
+        state.modals.pop();
+      }
+    },
+    closeAllModals: (state) => {
+      state.modals = [];
     },
   },
 });
 
-export const { openModal, closeModal } = modalSlice.actions;
+export const { openModal, closeModal, closeAllModals } = modalSlice.actions;
 export default modalSlice.reducer;

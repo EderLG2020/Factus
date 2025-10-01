@@ -40,4 +40,3 @@ export const refreshToken = async () => {
     return null; // si falla el refresh
   }
 };
-

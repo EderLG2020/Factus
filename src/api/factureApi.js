@@ -12,6 +12,11 @@ export const getBills = async (params = {}) => {
   return data.data;
 };
 
+export const showBills = async (params = {}) => {
+  const { data } = await api.get("/v1/bills/show-bill/", { params });
+  return data.data;
+};
+
 // Crear factura
 export const createFacture = async (payload = {}) => {
   const { data } = await api.post("/v1/bills/validate", payload);
@@ -63,6 +68,14 @@ export const downloadBillXML = async (number) => {
   link.remove();
   window.URL.revokeObjectURL(url);
 };
+
+// sendEmail
+
+export const sendEmail = async (number) => {
+  const { data } = await api.get(`/v1/bills/send-email/${number}`);
+  console.log("Numero de referencia", number, "/n Respuesta: ", data);
+};
+
 // Numbering Ranges
 export const getNumberingRanges = async (params = {}) => {
   const { data } = await api.get("/v1/numbering-ranges", { params });

@@ -82,6 +82,19 @@ export default function App() {
           }
         />
 
+
+        {/* <Route
+          path="/notecredit"
+          element={
+            <PrivateRoute>
+              <Layout>
+                <NoteCreditPage />
+              </Layout>
+            </PrivateRoute>
+          }
+        /> */}
+
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

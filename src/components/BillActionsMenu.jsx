@@ -31,16 +31,17 @@ export default function BillActionsMenu({ bill }) {
     setOpen(false);
   };
 
-  const handlePreview = () => {
-    dispatch(
-      openModal({
-        title: "Vista previa de factura",
-        size: "xl",
-        content: <BillPreview code={bill.reference_code} />,
-      })
-    );
-    setOpen(false);
-  };
+    const handlePreview = () => {
+      dispatch(
+        openModal({
+          title: "Vista previa de factura",
+          size: "xl",
+          content: <BillPreview code={bill.number} />,
+        })
+      );
+      setOpen(false);
+    };
+
 
   const handleDelete = () => {
     if (confirm(`¿Seguro que deseas eliminar la factura ${bill.number}?`)) {

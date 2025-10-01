@@ -1,25 +1,42 @@
 import { CheckCircle, Mail, FileText, Eye } from "lucide-react";
 import { downloadBillPDF, downloadBillXML } from "@/api/factureApi";
+import { sendEmail } from "../api/factureApi";
 
 export default function FacturaSuccess({ bill, onViewDetail }) {
-    const number = bill?.bill?.number;
-        console.log("numero de documento es_ " , number);
-    
+  const number = bill?.bill?.number;
+  console.log("numero de documento es_ ", number);
+
   if (!bill) return null;
 
   const handleDownloadPDF = () => {
-
-    downloadBillPDF(number)
+    downloadBillPDF(number);
   };
 
   const handleDownloadXML = () => {
-    downloadBillXML(number)
+    downloadBillXML(number);
   };
 
-  const handleResendEmail = () => {
-    console.log("Reenviar factura a:", bill.customer.email);
-  };
+  const handleResendEmail = async () => {
+    try {
+      const { data } = await sendEmail(number);
+      console.log("Respuesta de sendEmail:", data);
 
+      if (data?.email) {
+        alert(`📧 Se reenvió la factura al correo: ${data.email}`);
+      }
+
+      if (data?.pdf_base_64_encoded) {
+        // Opcional: descargar automáticamente el PDF reenviado
+        const link = document.createElement("a");
+        link.href = `data:application/pdf;base64,${data.pdf_base_64_encoded}`;
+        link.download = `factura_${number}.pdf`;
+        link.click();
+      }
+    } catch (error) {
+      console.error("Error reenviando correo:", error);
+      alert("❌ No se pudo reenviar el correo");
+    }
+  };
   return (
     <div className="max-w-2xl mx-auto mt-6 rounded-2xl shadow-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 space-y-6 transition-colors">
       {/* Mensaje de éxito */}
@@ -34,9 +51,7 @@ export default function FacturaSuccess({ bill, onViewDetail }) {
       <div className="grid grid-cols-2 gap-4 text-sm">
         <div>
           <p className="text-gray-500 dark:text-gray-400">Número de factura</p>
-          <p className="font-semibold text-slate-800 dark:text-slate-100">
-            {bill.bill.number}
-          </p>
+          <p className="font-semibold text-slate-800 dark:text-slate-100">{bill.bill.number}</p>
         </div>
         <div>
           <p className="text-gray-500 dark:text-gray-400">Referencia</p>
@@ -46,9 +61,7 @@ export default function FacturaSuccess({ bill, onViewDetail }) {
         </div>
         <div>
           <p className="text-gray-500 dark:text-gray-400">Cliente</p>
-          <p className="font-semibold text-slate-800 dark:text-slate-100">
-            {bill.customer.names}
-          </p>
+          <p className="font-semibold text-slate-800 dark:text-slate-100">{bill.customer.names}</p>
         </div>
         <div>
           <p className="text-gray-500 dark:text-gray-400">Identificación</p>
@@ -82,9 +95,7 @@ export default function FacturaSuccess({ bill, onViewDetail }) {
       {/* QR si existe */}
       {bill.bill.qr_image && (
         <div className="flex flex-col items-center gap-2">
-          <p className="text-gray-600 dark:text-gray-300 text-sm">
-            QR de validación DIAN
-          </p>
+          <p className="text-gray-600 dark:text-gray-300 text-sm">QR de validación DIAN</p>
           <img
             src={bill.bill.qr_image}
             alt="QR Factura"

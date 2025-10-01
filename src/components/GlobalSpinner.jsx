@@ -1,15 +1,15 @@
+// src/components/GlobalSpinner.jsx
+import SpinnerBig from "@/features/spinner/SpinnerBig";
 import { useSelector } from "react-redux";
-import Spinner from "./Spinner";
 
 export default function GlobalSpinner() {
-  const { show, message } = useSelector((state) => state.loading);
+  const isLoading = useSelector((state) => state.loading.isLoading);
 
-  if (!show) return null;
+  if (!isLoading) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex flex-col items-center justify-center z-50">
-      <Spinner size="lg" color="white" />
-      {message && <p className="text-white mt-4">{message}</p>}
+    <div className="fixed inset-0 flex items-center justify-center bg-black/40 z-[9999]">
+      <SpinnerBig size="w-12 h-12" color="border-white" />
     </div>
   );
 }
