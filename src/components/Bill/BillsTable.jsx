@@ -8,6 +8,11 @@ import { openModal } from "@/features/modal/modalSlice";
 import FacturaForm from "@/components/FacturaForm";
 import data from "@/data/data";
 import { useDispatch } from "react-redux";
+// import NotaCreditoForm from "../credit-notes/NotaCreditoForm";
+import { showSpinner, hideSpinner } from "@/features/spinner/spinnerSlice";
+import { getNumberingRanges } from "@/api/factureApi";
+import { ChevronRight } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 
 export default function BillsTable() {
   const { bills, pagination, loading, page, setPage, filters, handleFilterChange } = useBills({
@@ -22,7 +27,13 @@ export default function BillsTable() {
 
   const dispatch = useDispatch();
 
-  const handleNuevaFactura = () => {
+const handleNuevaFactura = async () => {
+  try {
+    dispatch(showSpinner());
+
+    const response = await getNumberingRanges();
+    const numberingRanges = response.data ? response.data : response;
+
     dispatch(
       openModal({
         title: "Nueva Factura",
@@ -31,21 +42,28 @@ export default function BillsTable() {
           <FacturaForm
             products={[]}
             customersData={data.customers}
+            numberingRanges={numberingRanges}
             measurement_units={data.measurement_units}
             tributes={data.tributes}
             code_form_payment={data.code_form_payment}
             code_payment={data.code_payment}
             code_recharge_descuent={data.code_recharge_descuent}
-            onSubmit={(data) => {
-              console.log("JSON a enviar: a ", data);
-            }}
+            onSubmit={(data) => console.log("JSON a enviar:", data)}
           />
         ),
         showActions: false,
         order: 0,
       })
     );
-  };
+  } catch (error) {
+    console.error("Error cargando datos para nueva factura:", error);
+    alert("Error cargando datos iniciales.");
+  } finally {
+    // 📴 Oculta el spinner
+    dispatch(hideSpinner());
+  }
+};
+
 
   return (
     <div className="pt-6">
@@ -59,7 +77,8 @@ export default function BillsTable() {
           <Plus size={18} />
           Nueva Factura
         </button>
-      </div>
+        
+         </div>
 
       {/* Tabla para desktop */}
       <div className="overflow-x-auto shadow rounded-lg hidden sm:block">
@@ -125,7 +144,11 @@ export default function BillsTable() {
               bills.map((bill) => (
                 <tr key={bill.number} className="border-t hover:bg-gray-50 dark:hover:bg-gray-900">
                   <td className="px-4 py-2">{bill.number}</td>
-                  <td className="px-4 py-2 max-w-xs truncate">{bill.names}</td>
+                            <td className="px-4 py-2 max-w-xs truncate" title={bill.names}>
+            {bill.names?.length > 14 ? bill.names.slice(0, 14) + "..." : bill.names || ""}
+
+          </td>
+
                   <td className="px-4 py-2 max-w-xs truncate">{bill.identification}</td>
                   <td className="px-4 py-2 max-w-xs truncate" title={bill.reference_code}>
                     {bill.reference_code.length > 14
@@ -216,27 +239,37 @@ export default function BillsTable() {
       </div>
 
       {/* Paginación */}
-      {pagination && (
-        <div className="flex justify-between items-center mt-4">
-          <button
-            className="px-3 py-2 rounded bg-gray-200 dark:bg-gray-700 disabled:opacity-50"
-            disabled={page <= 1 || loading}
-            onClick={() => setPage((p) => p - 1)}
-          >
-            ← Anterior
-          </button>
-          <span>
-            Página {pagination.current_page} de {pagination.last_page}
-          </span>
-          <button
-            className="px-3 py-2 rounded bg-gray-200 dark:bg-gray-700 disabled:opacity-50"
-            disabled={page >= pagination.last_page || loading}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            Siguiente →
-          </button>
-        </div>
-      )}
+     {pagination && (
+  <div className="flex justify-between items-center mt-6 w-full">
+    {/* Botón anterior */}
+    <button
+      className="flex items-center gap-1 px-3 py-2 rounded bg-gray-200 dark:bg-gray-700 
+                 disabled:opacity-50 hover:bg-gray-300 dark:hover:bg-gray-600 transition"
+      disabled={page <= 1 || loading}
+      onClick={() => setPage((p) => p - 1)}
+    >
+      <ChevronLeft size={18} />
+      <span className="hidden sm:inline">Anterior</span>
+    </button>
+
+    {/* Texto centrado */}
+    <span className="text-sm text-gray-700 dark:text-gray-300 text-center">
+      Página {pagination.current_page} de {pagination.last_page}
+    </span>
+
+    {/* Botón siguiente */}
+    <button
+      className="flex items-center gap-1 px-3 py-2 rounded bg-gray-200 dark:bg-gray-700 
+                 disabled:opacity-50 hover:bg-gray-300 dark:hover:bg-gray-600 transition"
+      disabled={page >= pagination.last_page || loading}
+      onClick={() => setPage((p) => p + 1)}
+    >
+      <span className="hidden sm:inline">Siguiente</span>
+      <ChevronRight size={18} />
+    </button>
+  </div>
+)}
+
     </div>
   );
 }

@@ -155,6 +155,39 @@
     }
   ],
 
+  "code_correction":[
+    {
+      "code": 1,
+      "description": "Devolución parcial de los bienes y/o no aceptación parcial del servicio."
+    },{
+      "code": 2,
+      "description": "Anulación de factura electrónica."
+    },{
+      "code": 3,
+      "description": "Rebaja o descuento parcial o total."
+    },{
+      "code": 4,
+      "description": "Ajuste de precio."
+    },{
+      "code": 5,
+      "description": "Descuento comercial por pronto pago."
+    },{
+      "code": 6,
+      "description": "Descuento comercial por volumen de ventas."
+    }
+  ],
+
+  "code_type_operation_note_credit":[
+    {
+      "code":20,	
+      "description":"Nota Crédito que referencia una factura electrónica."
+    },
+    {
+      "code":22,
+      "description":"Nota Crédito sin referencia a una factura electrónica."}
+  ],
+
+  
   "type_operation": [
     {
       "id": 10,

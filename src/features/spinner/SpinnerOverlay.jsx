@@ -5,11 +5,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import SpinnerBig from "./SpinnerBig";
 
 export default function SpinnerOverlay() {
-  const { show, message } = useSelector((state) => state.loading);
+  const { isLoading } = useSelector((state) => state.spinner);
 
   return (
     <AnimatePresence>
-      {show && (
+      {isLoading && (
         <motion.div
           className="fixed inset-0 flex flex-col items-center justify-center 
                      bg-black/60 backdrop-blur-sm z-[9999]"
@@ -17,10 +17,11 @@ export default function SpinnerOverlay() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <SpinnerBig size="lg" color="white" />
-          <p className="mt-4 text-white text-lg font-medium">{message}</p>
+          <SpinnerBig size="w-14 h-14" color="border-t-4 border-white" />
+          <p className="mt-4 text-white text-lg font-medium">Cargando...</p>
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
+

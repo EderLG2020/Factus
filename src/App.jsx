@@ -83,7 +83,6 @@ export default function App() {
           }
         />
 
-
         <Route
           path="/notecredit"
           element={
@@ -94,7 +93,6 @@ export default function App() {
             </PrivateRoute>
           }
         />
-
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

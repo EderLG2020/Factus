@@ -4,11 +4,25 @@ import { useDispatch } from "react-redux";
 import { openModal } from "@/features/modal/modalSlice";
 import BillPreview from "./BillPreview";
 import BillDetails from "./BillDetails";
+import NotaCreditoForm from "./credit-notes/NotaCreditoForm";
 
 export default function BillActionsMenu({ bill }) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
   const dispatch = useDispatch();
+
+  const handleNotaCredito = () => {
+  dispatch(
+    openModal({
+      title: "Crear Nota de Crédito",
+      size: "xl",
+      content: <NotaCreditoForm bill={bill} />,
+      showActions: false,
+    })
+  );
+  setOpen(false);
+};
+
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -31,17 +45,16 @@ export default function BillActionsMenu({ bill }) {
     setOpen(false);
   };
 
-    const handlePreview = () => {
-      dispatch(
-        openModal({
-          title: "Vista previa de factura",
-          size: "xl",
-          content: <BillPreview code={bill.number} />,
-        })
-      );
-      setOpen(false);
-    };
-
+  const handlePreview = () => {
+    dispatch(
+      openModal({
+        title: "Vista previa de factura",
+        size: "xl",
+        content: <BillPreview code={bill.number} />,
+      })
+    );
+    setOpen(false);
+  };
 
   const handleDelete = () => {
     if (confirm(`¿Seguro que deseas eliminar la factura ${bill.number}?`)) {
@@ -60,27 +73,34 @@ export default function BillActionsMenu({ bill }) {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md z-20">
-          <button
-            onClick={handleViewFull}
-            className="flex items-center w-full px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
-          >
-            <FiEye className="mr-2" /> Ver completo
-          </button>
-          <button
-            onClick={handlePreview}
-            className="flex items-center w-full px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
-          >
-            <FiFileText className="mr-2" /> Visualizar factura
-          </button>
-          <button
-            onClick={handleDelete}
-            className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-red-100 dark:hover:bg-red-700"
-          >
-            <FiTrash2 className="mr-2" /> Eliminar factura
-          </button>
-        </div>
-      )}
+  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md z-20">
+    <button
+      onClick={handleViewFull}
+      className="flex items-center w-full px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
+    >
+      <FiEye className="mr-2" /> Ver completo
+    </button>
+    <button
+      onClick={handlePreview}
+      className="flex items-center w-full px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
+    >
+      <FiFileText className="mr-2" /> Visualizar factura
+    </button>
+    <button
+      onClick={handleNotaCredito}
+      className="flex items-center w-full px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
+    >
+      <FiFileText className="mr-2" /> Nota de crédito
+    </button>
+    <button
+      onClick={handleDelete}
+      className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-red-100 dark:hover:bg-red-700"
+    >
+      <FiTrash2 className="mr-2" /> Eliminar factura
+    </button>
+  </div>
+)}
+
     </div>
   );
 }

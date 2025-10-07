@@ -20,7 +20,6 @@ export default function BillPreview({ code }) {
     );
   }
 
-  // 📐 tamaños por formato → ancho fijo + minHeight
   const formats = {
     A4: { width: "794px", minHeight: "1123px" }, // tamaño A4
     MediaCarta: { width: "794px", minHeight: "561px" }, // media hoja

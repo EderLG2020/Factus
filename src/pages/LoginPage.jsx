@@ -1,37 +1,39 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { login } from "@/api/auth";
 import { Mail, Lock } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { login } from "@/api/auth";
+import { showSpinner, hideSpinner } from "@/features/spinner/spinnerSlice";
+import { useForm } from "react-hook-form";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm();
 
-    if (!email || !password) {
-      setError("Por favor, ingresa tus credenciales.");
-      return;
-    }
-
-    setError("");
-    setLoading(true);
-
+  const onSubmit = async (values) => {
+    dispatch(showSpinner());
     try {
-      const data = await login({ username: email, password });
+      const data = await login({ username: values.email, password: values.password });
       console.log("Login exitoso:", data);
       navigate("/sistema");
     } catch (err) {
       console.error(err);
-      setError("Credenciales inválidas o error en el servidor.");
+      alert("Credenciales inválidas o error en el servidor.");
     } finally {
-      setLoading(false);
+      dispatch(hideSpinner());
     }
+  };
+
+  const handleAutoFill = () => {
+    setValue("email", "sandbox@factus.com.co");
+    setValue("password", "sandbox2024%");
   };
 
   return (
@@ -41,7 +43,7 @@ export default function LoginPage() {
       </div>
 
       <form
-        onSubmit={handleSubmit}
+        onSubmit={handleSubmit(onSubmit)}
         className="bg-white dark:bg-gray-800 dark:text-gray-100 
                    border border-gray-200 dark:border-gray-700 
                    p-10 rounded-2xl shadow-lg w-full max-w-md"
@@ -53,9 +55,6 @@ export default function LoginPage() {
           Ingresa tus credenciales para continuar
         </p>
 
-        {error && <p className="mb-4 text-red-600 text-sm text-center font-medium">{error}</p>}
-
-        {/* Input email */}
         <div className="relative mb-5">
           <Mail
             className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -63,15 +62,25 @@ export default function LoginPage() {
           />
           <input
             type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
             placeholder="Correo electrónico"
-            required
-            className="w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition"
+            {...register("email", {
+              required: "El correo es obligatorio",
+              pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: "Correo inválido",
+              },
+            })}
+            className={`w-full pl-10 pr-3 py-3 border rounded-lg focus:outline-none transition 
+              ${errors.email
+                ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-black dark:focus:ring-white"
+              }`}
           />
+          {errors.email && (
+            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          )}
         </div>
 
-        {/* Input password */}
         <div className="relative mb-6">
           <Lock
             className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -79,21 +88,39 @@ export default function LoginPage() {
           />
           <input
             type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
             placeholder="Contraseña"
-            required
-            className="w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition"
+            {...register("password", {
+              required: "La contraseña es obligatoria",
+              minLength: {
+                value: 4,
+                message: "Debe tener al menos 4 caracteres",
+              },
+            })}
+            className={`w-full pl-10 pr-3 py-3 border rounded-lg focus:outline-none transition 
+              ${errors.password
+                ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-black dark:focus:ring-white"
+              }`}
           />
+          {errors.password && (
+            <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+          )}
         </div>
 
-        {/* Botón */}
         <button
           type="submit"
-          disabled={loading}
+          disabled={isSubmitting}
           className="w-full bg-black dark:bg-white dark:text-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-200 transition disabled:bg-gray-400"
         >
-          {loading ? "Ingresando..." : "Entrar"}
+          {isSubmitting ? "Ingresando..." : "Entrar"}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleAutoFill}
+          className="block mx-auto mt-3 text-xs text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition"
+        >
+          Autocompletar credenciales sandbox
         </button>
 
         {/* Opciones extra */}
