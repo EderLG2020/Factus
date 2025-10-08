@@ -6,7 +6,6 @@ import { createFacture } from "@/api/factureApi";
 import FacturaSuccess from "./FacturaSuccess";
 import { openModal, closeModal } from "@/features/modal/modalSlice";
 import { useDispatch } from "react-redux";
-import { hideLoading, showLoading } from "@/store/loadingSlice";
 import { Info } from "lucide-react";
 import ErrorTable from "./errors/ErrorTable";
 import ItemsTable from "./ItemsTable";
@@ -14,6 +13,7 @@ import ClienteSelect from "./ClienteSelect";
 import EstablecimientoForm from "./EstablecimientoForm";
 import AllowanceChargeForm from "./AllowanceChargeForm";
 import PaymentSelector from "./PaymentSelector";
+import { hideSpinner, showSpinner } from "@/features/spinner/spinnerSlice";
 
 export default function FacturaForm({
   numberingRanges = [],
@@ -49,10 +49,9 @@ export default function FacturaForm({
   const [selectedNumberingRange, setSelectedNumberingRange] = useState(null);
   const dispatch = useDispatch();
 
- useEffect(() => {
+  useEffect(() => {
     setRanges(numberingRanges);
-    if (numberingRanges.length > 0)
-      setSelectedNumberingRange(numberingRanges[0].id);
+    if (numberingRanges.length > 0) setSelectedNumberingRange(numberingRanges[0].id);
   }, [numberingRanges]);
 
   const handleAddItem = () => {
@@ -114,9 +113,7 @@ export default function FacturaForm({
         return dispatch(
           openModal({
             title: "Error",
-            content: `Todos los campos del producto ${
-              i + 1
-            } son obligatorios y deben ser válidos.`,
+            content: `Todos los campos del producto ${i + 1} son obligatorios y deben ser válidos.`,
             showActions: true,
             onConfirm: () => dispatch(closeModal({ order: 1 })),
             order: 1,
@@ -154,8 +151,7 @@ export default function FacturaForm({
         phone: selectedCustomer?.phone,
         legal_organization_id: selectedCustomer?.legal_organization_id,
         tribute_id: selectedCustomer?.tribute_id,
-        identification_document_id:
-          selectedCustomer?.identification_document_id,
+        identification_document_id: selectedCustomer?.identification_document_id,
         municipality_id: selectedCustomer?.municipality_id,
       },
 
@@ -188,9 +184,10 @@ export default function FacturaForm({
     };
 
     try {
-      dispatch(showLoading("Generando factura..."));
+      dispatch(showSpinner());
       const response = await createFacture(payload);
-      console.log("✅ Factura creada response:", response);
+      dispatch(hideSpinner());
+      console.log(" Factura creada response:", response);
       dispatch(closeModal());
       dispatch(
         openModal({
@@ -215,21 +212,13 @@ export default function FacturaForm({
           field: "General",
           message: e.message,
         }));
-      } else if (
-        responseData?.errors &&
-        typeof responseData.errors === "object"
-      ) {
-        errorList = Object.entries(responseData.errors).flatMap(
-          ([field, messages]) =>
-            messages.map((msg) => ({ field, message: msg }))
+      } else if (responseData?.errors && typeof responseData.errors === "object") {
+        errorList = Object.entries(responseData.errors).flatMap(([field, messages]) =>
+          messages.map((msg) => ({ field, message: msg }))
         );
-      } else if (
-        responseData?.data?.errors &&
-        typeof responseData.data.errors === "object"
-      ) {
-        errorList = Object.entries(responseData.data.errors).flatMap(
-          ([field, messages]) =>
-            messages.map((msg) => ({ field, message: msg }))
+      } else if (responseData?.data?.errors && typeof responseData.data.errors === "object") {
+        errorList = Object.entries(responseData.data.errors).flatMap(([field, messages]) =>
+          messages.map((msg) => ({ field, message: msg }))
         );
       } else if (responseData?.message) {
         errorList = [{ field: "General", message: responseData.message }];
@@ -248,14 +237,13 @@ export default function FacturaForm({
         })
       );
     } finally {
-      dispatch(hideLoading());
+      dispatch(hideSpinner());
     }
   };
 
-
   return (
     <div className="p-6 space-y-6  text-gray-900 dark:text-gray-100 rounded-lg shadow-md">
-      {/*  Toggle establecimiento */} 
+      {/*  Toggle establecimiento */}
       <div className="flex items-center gap-3">
         <input
           type="checkbox"
@@ -268,24 +256,19 @@ export default function FacturaForm({
 
       {/*  Campos establecimiento */}
       {isEstablishment && (
-      <EstablecimientoForm 
-        establishment={establishment} 
-        setEstablishment={setEstablishment} 
-      />
+        <EstablecimientoForm establishment={establishment} setEstablishment={setEstablishment} />
       )}
-
 
       {/* Clientes */}
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-
-        <ClienteSelect
-          data={data}
-          selectedCustomer={selectedCustomer}
-          setSelectedCustomer={setSelectedCustomer}
-          onNewCustomer={() => console.log("Abrir modal para nuevo cliente")}
-        />
+          <ClienteSelect
+            data={data}
+            selectedCustomer={selectedCustomer}
+            setSelectedCustomer={setSelectedCustomer}
+            onNewCustomer={() => console.log("Abrir modal para nuevo cliente")}
+          />
         </div>
 
         {/* Rango de numeración */}
@@ -299,7 +282,7 @@ export default function FacturaForm({
             </div>
           </label>
 
-         <select
+          <select
             className="w-full border rounded p-2 bg-white dark:bg-gray-800"
             value={selectedNumberingRange || ""}
             onChange={(e) => setSelectedNumberingRange(Number(e.target.value))}
@@ -310,65 +293,62 @@ export default function FacturaForm({
               </option>
             ))}
           </select>
-
         </div>
       </div>
 
       {/* Items */}
       <div>
-
-      <ItemsTable
-        items={items}
-        setItems={setItems}
-        data={data}
-        handleAddItem={handleAddItem}
-        handleItemChange={handleItemChange}
-      />
+        <ItemsTable
+          items={items}
+          setItems={setItems}
+          data={data}
+          handleAddItem={handleAddItem}
+          handleItemChange={handleItemChange}
+        />
       </div>
 
       {/* Recarga */}
       {!isEstablishment && (
-      <div className="mt-6 rounded-lg shadow-md border border-blue-200 dark:bg-gray-800 dark:border-gray-700  transition-colors">
-        <div className="flex items-center justify-between mb-3 px-4 py-2  border-blue-200 ">
-          <h3 className="font-bold text-lg ">Descuentos / Recargos / Propina</h3>
+        <div className="mt-6 rounded-lg shadow-md border border-blue-200 dark:bg-gray-800 dark:border-gray-700  transition-colors">
+          <div className="flex items-center justify-between mb-3 px-4 py-2  border-blue-200 ">
+            <h3 className="font-bold text-lg ">Descuentos / Recargos / Propina</h3>
 
-          <button
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg shadow text-white font-semibold transition-all duration-200
+            <button
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg shadow text-white font-semibold transition-all duration-200
         ${
           allowanceCharge.active
             ? "bg-red-500 hover:bg-red-600 dark:bg-red-400 dark:hover:bg-red-500"
             : "bg-blue-500 hover:bg-blue-600 dark:bg-blue-400 dark:hover:bg-blue-500"
         }`}
-            onClick={toggleAllowanceCharge}
-          >
-            {allowanceCharge.active ? (
-              <HiMinus className="w-5 h-5" />
-            ) : (
-              <HiPlus className="w-5 h-5" />
-            )}
-            {allowanceCharge.active ? "Quitar" : "Añadir"}
-          </button>
+              onClick={toggleAllowanceCharge}
+            >
+              {allowanceCharge.active ? (
+                <HiMinus className="w-5 h-5" />
+              ) : (
+                <HiPlus className="w-5 h-5" />
+              )}
+              {allowanceCharge.active ? "Quitar" : "Añadir"}
+            </button>
+          </div>
+
+          {allowanceCharge.active && (
+            <AllowanceChargeForm
+              allowanceCharge={allowanceCharge}
+              setAllowanceCharge={setAllowanceCharge}
+            />
+          )}
         </div>
-
-        {allowanceCharge.active && (
-        <AllowanceChargeForm
-          allowanceCharge={allowanceCharge}
-          setAllowanceCharge={setAllowanceCharge}
-        />
       )}
 
-      </div>
-      )}
-      
       {/* Forma de pago */}
 
       <PaymentSelector
-  data={data}
-  paymentForm={paymentForm}
-  setPaymentForm={setPaymentForm}
-  paymentMethod={paymentMethod}
-  setPaymentMethod={setPaymentMethod}
-/>
+        data={data}
+        paymentForm={paymentForm}
+        setPaymentForm={setPaymentForm}
+        paymentMethod={paymentMethod}
+        setPaymentMethod={setPaymentMethod}
+      />
 
       <button
         onClick={handleSubmit}

@@ -22,9 +22,7 @@ export default function AllowanceChargeForm({ allowanceCharge, setAllowanceCharg
     <div className="grid grid-cols-12 gap-4  items-end p-4 rounded-b-lg shadow-inner">
       {/* Concepto */}
       <div className="col-span-4 flex flex-col">
-        <label className="text-sm font-semibold mb-1 ">
-          Concepto
-        </label>
+        <label className="text-sm font-semibold mb-1 ">Concepto</label>
         <Select
           styles={customStyles}
           options={codeOptions}
@@ -33,20 +31,17 @@ export default function AllowanceChargeForm({ allowanceCharge, setAllowanceCharg
             setAllowanceCharge({
               ...allowanceCharge,
               concept_type: option.value, // código
-              reason: option.label,       // nombre/razón
+              reason: option.label, // nombre/razón
             })
           }
           placeholder="Seleccione un concepto"
           isSearchable
         />
-
       </div>
 
       {/* Recargo */}
       <div className="col-span-2 flex flex-col items-start">
-        <label className="text-sm font-semibold mb-1">
-          Recargo / descuento
-        </label>
+        <label className="text-sm font-semibold mb-1">Recargo / descuento</label>
         <input
           type="checkbox"
           checked={allowanceCharge.is_surcharge}
@@ -59,31 +54,27 @@ export default function AllowanceChargeForm({ allowanceCharge, setAllowanceCharg
 
       {/* Base */}
       <div className="col-span-3 flex flex-col">
-        <label className="text-sm font-semibold mb-1 
-        ">
+        <label
+          className="text-sm font-semibold mb-1 
+        "
+        >
           Base
         </label>
         <input
           type="number"
           value={allowanceCharge.base_amount}
-          onChange={(e) =>
-            setAllowanceCharge({ ...allowanceCharge, base_amount: e.target.value })
-          }
+          onChange={(e) => setAllowanceCharge({ ...allowanceCharge, base_amount: e.target.value })}
           className="border rounded-lg p-2 focus:ring-blue-400 focus:border-blue-400 transition"
         />
       </div>
 
       {/* Monto */}
       <div className="col-span-3 flex flex-col">
-        <label className="text-sm font-semibold mb-1 ">
-          Monto
-        </label>
+        <label className="text-sm font-semibold mb-1 ">Monto</label>
         <input
           type="number"
           value={allowanceCharge.amount}
-          onChange={(e) =>
-            setAllowanceCharge({ ...allowanceCharge, amount: e.target.value })
-          }
+          onChange={(e) => setAllowanceCharge({ ...allowanceCharge, amount: e.target.value })}
           className="border rounded-lg p-2  focus:ring-blue-400 focus:border-blue-400 transition"
         />
       </div>

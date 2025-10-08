@@ -1,16 +1,31 @@
 // src/components/facturacion/BillPreview.jsx
 import { useEffect, useState } from "react";
-import { getBillByCode } from "@/api/factureApi";
+import { downloadBillPDF, getBillByCode } from "@/api/factureApi";
+import { FiDownload } from "react-icons/fi";
 
 export default function BillPreview({ code }) {
   const [bill, setBill] = useState(null);
   const [format, setFormat] = useState("A4"); // "A4" | "Ticket" | "MediaCarta"
+const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     getBillByCode(code)
       .then((res) => setBill(res.data || res))
       .catch((err) => console.error("Error cargando factura:", err));
   }, [code]);
+
+    const handleDownloadPDF = async () => {
+    if (!bill?.bill?.number) return;
+    try {
+      setDownloading(true);
+      await downloadBillPDF(bill.bill.number);
+    } catch (error) {
+      console.error("❌ Error al descargar el PDF:", error);
+      alert("Error al descargar el PDF. Revisa la consola o logs.");
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   if (!bill) {
     return (
@@ -46,6 +61,15 @@ export default function BillPreview({ code }) {
           </button>
         ))}
       </div>
+  {/* Botón descargar PDF */}
+       <button
+          onClick={handleDownloadPDF}
+          disabled={downloading}
+          className="flex items-center gap-2 px-3 py-2 rounded-lg bg-black text-white text-sm font-medium hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 transition disabled:opacity-50"
+        >
+          <FiDownload size={16} />
+          {downloading ? "Descargando..." : "Descargar PDF"}
+        </button>
 
       {/* Contenedor de la factura */}
       <div className="flex justify-center">

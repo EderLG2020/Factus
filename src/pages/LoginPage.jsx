@@ -71,14 +71,13 @@ export default function LoginPage() {
               },
             })}
             className={`w-full pl-10 pr-3 py-3 border rounded-lg focus:outline-none transition 
-              ${errors.email
-                ? "border-red-500 focus:ring-2 focus:ring-red-500"
-                : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-black dark:focus:ring-white"
+              ${
+                errors.email
+                  ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                  : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-black dark:focus:ring-white"
               }`}
           />
-          {errors.email && (
-            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
-          )}
+          {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
         </div>
 
         <div className="relative mb-6">
@@ -97,9 +96,10 @@ export default function LoginPage() {
               },
             })}
             className={`w-full pl-10 pr-3 py-3 border rounded-lg focus:outline-none transition 
-              ${errors.password
-                ? "border-red-500 focus:ring-2 focus:ring-red-500"
-                : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-black dark:focus:ring-white"
+              ${
+                errors.password
+                  ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                  : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-black dark:focus:ring-white"
               }`}
           />
           {errors.password && (

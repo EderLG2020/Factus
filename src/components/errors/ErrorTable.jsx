@@ -5,12 +5,8 @@ export default function ErrorTable({ errorList }) {
       <table className="w-full text-left border border-gray-300 dark:border-gray-700 rounded">
         <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0">
           <tr>
-            <th className="px-4 py-2 border-b border-gray-300 dark:border-gray-700">
-              Campo
-            </th>
-            <th className="px-4 py-2 border-b border-gray-300 dark:border-gray-700">
-              Mensaje
-            </th>
+            <th className="px-4 py-2 border-b border-gray-300 dark:border-gray-700">Campo</th>
+            <th className="px-4 py-2 border-b border-gray-300 dark:border-gray-700">Mensaje</th>
           </tr>
         </thead>
         <tbody>

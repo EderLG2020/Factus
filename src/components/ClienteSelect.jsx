@@ -1,10 +1,10 @@
 import { HiPlus } from "react-icons/hi";
 
-export default function ClienteSelect({ 
-  data, 
-  selectedCustomer, 
-  setSelectedCustomer, 
-  onNewCustomer 
+export default function ClienteSelect({
+  data,
+  selectedCustomer,
+  setSelectedCustomer,
+  onNewCustomer,
 }) {
   return (
     <div>
@@ -24,9 +24,7 @@ export default function ClienteSelect({
         className="w-full border rounded p-2 bg-white dark:bg-gray-800"
         value={selectedCustomer?.id || ""}
         onChange={(e) => {
-          const customer = data.customers.find(
-            (c) => c.id === Number(e.target.value)
-          );
+          const customer = data.customers.find((c) => c.id === Number(e.target.value));
           setSelectedCustomer(customer);
         }}
       >

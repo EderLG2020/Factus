@@ -155,39 +155,44 @@
     }
   ],
 
-  "code_correction":[
+  "code_correction": [
     {
       "code": 1,
       "description": "Devolución parcial de los bienes y/o no aceptación parcial del servicio."
-    },{
+    },
+    {
       "code": 2,
       "description": "Anulación de factura electrónica."
-    },{
+    },
+    {
       "code": 3,
       "description": "Rebaja o descuento parcial o total."
-    },{
+    },
+    {
       "code": 4,
       "description": "Ajuste de precio."
-    },{
+    },
+    {
       "code": 5,
       "description": "Descuento comercial por pronto pago."
-    },{
+    },
+    {
       "code": 6,
       "description": "Descuento comercial por volumen de ventas."
     }
   ],
 
-  "code_type_operation_note_credit":[
+  "code_type_operation_note_credit": [
     {
-      "code":20,	
-      "description":"Nota Crédito que referencia una factura electrónica."
+      "code": 20,
+      "description": "Nota Crédito que referencia una factura electrónica."
     },
     {
-      "code":22,
-      "description":"Nota Crédito sin referencia a una factura electrónica."}
+      "code": 22,
+      "description": "Nota Crédito sin referencia a una factura electrónica."
+    }
   ],
 
-  
   "type_operation": [
     {
       "id": 10,
@@ -247,44 +252,14 @@
     },
     {
       "id": 2,
-      "identification": "987654321",
+      "identification": "987004320",
       "dv": "1",
-      "company": "Computing Ltd",
-      "trade_name": "Computing",
-      "names": "Ada Lovelace",
-      "address": "avenida 10 # 45-90",
-      "email": "ada@computing.com",
-      "phone": "9876543210",
-      "legal_organization_id": "1",
-      "tribute_id": "21",
-      "identification_document_id": "4",
-      "municipality_id": "981"
-    },
-    {
-      "id": 21,
-      "identification": "100000001",
-      "dv": "1",
-      "company": "Tech Solutions",
-      "trade_name": "TechSol",
-      "names": "Alan Turing",
-      "address": "Calle 1 # 100-10",
-      "email": "alan@techsol.com",
-      "phone": "3001111111",
-      "legal_organization_id": "1",
-      "tribute_id": "21",
-      "identification_document_id": "4",
-      "municipality_id": "981"
-    },
-    {
-      "id": 22,
-      "identification": "987654321",
-      "dv": "1",
-      "company": "Computing Ltd",
-      "trade_name": "Computing",
-      "names": "Ada Lovelace",
-      "address": "avenida 10 # 45-90",
-      "email": "ada@computing.com",
-      "phone": "9876543210",
+      "company": "Computingsd Ltd",
+      "trade_name": "Computingxd",
+      "names": "Marco Herrera",
+      "address": "avenida 10 # 44-90",
+      "email": "adacopy@computing.com",
+      "phone": "9883543210",
       "legal_organization_id": "1",
       "tribute_id": "21",
       "identification_document_id": "4",
@@ -555,6 +530,52 @@
       "address": "Avenida 20 # 200-100",
       "email": "mark@aiworks.com",
       "phone": "3010000010",
+      "legal_organization_id": "1",
+      "tribute_id": "21",
+      "identification_document_id": "4",
+      "municipality_id": "981"
+    },
+    {
+      "id": 21,
+      "identification": "100000001",
+      "dv": "1",
+      "company": "Tech Solutions",
+      "trade_name": "TechSol",
+      "names": "Alan Turing",
+      "address": "Calle 1 # 100-10",
+      "email": "alan@techsol.com",
+      "phone": "3001111111",
+      "legal_organization_id": "1",
+      "tribute_id": "21",
+      "identification_document_id": "4",
+      "municipality_id": "981"
+    },
+    {
+      "id": 22,
+      "identification": "987654321",
+      "dv": "1",
+      "company": "Computing Ltd",
+      "trade_name": "Computing",
+      "names": "Ada Lovelace",
+      "address": "avenida 10 # 45-90",
+      "email": "ada@computing.com",
+      "phone": "9876543210",
+      "legal_organization_id": "1",
+      "tribute_id": "21",
+      "identification_document_id": "4",
+      "municipality_id": "981"
+    }
+    ,
+    {
+      "id": 23,
+      "identification": "854147465",
+      "dv": "1",
+      "company": "Universidad xd",
+      "trade_name": "Computing xd",
+      "names": "Eder Nexon xd",
+      "address": "avenida 10 # 45-90",
+      "email": "ederll918@computing.com",
+      "phone": "9876543210",
       "legal_organization_id": "1",
       "tribute_id": "21",
       "identification_document_id": "4",

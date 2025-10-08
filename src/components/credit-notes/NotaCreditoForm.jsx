@@ -22,7 +22,7 @@ export default function NotaCreditoForm({ bill }) {
   const [referenceCode, setReferenceCode] = useState(bill?.reference_code || "");
   const [observation, setObservation] = useState("");
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-const [paymentMethod, setPaymentMethod] = useState(data.code_payment[0]?.codigo || 10);
+  const [paymentMethod, setPaymentMethod] = useState(data.code_payment[0]?.codigo || 10);
 
   useEffect(() => {
     const fetchRanges = async () => {
@@ -97,43 +97,42 @@ const [paymentMethod, setPaymentMethod] = useState(data.code_payment[0]?.codigo 
     }
 
     // Transformar el payload para completar "Sindata"
-   const payload = {
-  numbering_range_id: selectedNumberingRange,
-  correction_concept_code: correctionConceptCode || "Sindata",
-  customization_id: customizationId || "Sindata",
-  bill_id: billId || "Sindata",
-  reference_code: referenceCode || "Sindata",
-  observation: observation || "",
-  payment_method_code: paymentMethod, // <- aquí usamos el estado
-  customer: {
-    identification: selectedCustomer?.identification || "Sindata",
-    dv: selectedCustomer?.dv || "Sindata",
-    company: selectedCustomer?.company || "Sindata",
-    trade_name: selectedCustomer?.trade_name || "Sindata",
-    names: selectedCustomer?.names || "Sindata",
-    address: selectedCustomer?.address || "Sindata",
-    email: selectedCustomer?.email || "Sindata",
-    phone: selectedCustomer?.phone || "Sindata",
-    legal_organization_id: selectedCustomer?.legal_organization_id || "Sindata",
-    tribute_id: selectedCustomer?.tribute_id || "Sindata",
-    identification_document_id: selectedCustomer?.identification_document_id || "Sindata",
-    municipality_id: selectedCustomer?.municipality_id || "Sindata",
-  },
-  items: items.map((item) => ({
-    code_reference: item.code_reference || "Sindata",
-    name: item.name || "Sindata",
-    quantity: item.buyQuantity || 1,
-    discount_rate: item.discount_rate || 0,
-    price: item.price || 0,
-    tax_rate: item.tax_rate || "19.00",
-    unit_measure_id: item.unit_measure_id || "Sindata",
-    standard_code_id: item.standard_code_id || "Sindata",
-    is_excluded: item.is_excluded || 0,
-    tribute_id: item.tribute_id || "Sindata",
-    withholding_taxes: item.withholding_taxes || [],
-  })),
-};
-
+    const payload = {
+      numbering_range_id: selectedNumberingRange,
+      correction_concept_code: correctionConceptCode || "Sindata",
+      customization_id: customizationId || "Sindata",
+      bill_id: billId || "Sindata",
+      reference_code: referenceCode || "Sindata",
+      observation: observation || "",
+      payment_method_code: paymentMethod, // <- aquí usamos el estado
+      customer: {
+        identification: selectedCustomer?.identification || "Sindata",
+        dv: selectedCustomer?.dv || "Sindata",
+        company: selectedCustomer?.company || "Sindata",
+        trade_name: selectedCustomer?.trade_name || "Sindata",
+        names: selectedCustomer?.names || "Sindata",
+        address: selectedCustomer?.address || "Sindata",
+        email: selectedCustomer?.email || "Sindata",
+        phone: selectedCustomer?.phone || "Sindata",
+        legal_organization_id: selectedCustomer?.legal_organization_id || "Sindata",
+        tribute_id: selectedCustomer?.tribute_id || "Sindata",
+        identification_document_id: selectedCustomer?.identification_document_id || "Sindata",
+        municipality_id: selectedCustomer?.municipality_id || "Sindata",
+      },
+      items: items.map((item) => ({
+        code_reference: item.code_reference || "Sindata",
+        name: item.name || "Sindata",
+        quantity: item.buyQuantity || 1,
+        discount_rate: item.discount_rate || 0,
+        price: item.price || 0,
+        tax_rate: item.tax_rate || "19.00",
+        unit_measure_id: item.unit_measure_id || "Sindata",
+        standard_code_id: item.standard_code_id || "Sindata",
+        is_excluded: item.is_excluded || 0,
+        tribute_id: item.tribute_id || "Sindata",
+        withholding_taxes: item.withholding_taxes || [],
+      })),
+    };
 
     console.log("Payload listo para enviar:", payload);
   };
@@ -216,19 +215,15 @@ const [paymentMethod, setPaymentMethod] = useState(data.code_payment[0]?.codigo 
       {/* Metodo de pago */}
 
       <PaymentSelector
-                data={data}
-                paymentForm={paymentForm}
-                setPaymentForm={setPaymentForm}
-                paymentMethod={paymentMethod}
-                setPaymentMethod={setPaymentMethod}
-       />
-
+        data={data}
+        paymentForm={paymentForm}
+        setPaymentForm={setPaymentForm}
+        paymentMethod={paymentMethod}
+        setPaymentMethod={setPaymentMethod}
+      />
 
       {/* Botón enviar */}
-      <button
-        type="submit"
-        className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-      >
+      <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
         Validar Nota de Crédito
       </button>
     </form>

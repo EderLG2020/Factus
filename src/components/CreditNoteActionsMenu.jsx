@@ -5,8 +5,8 @@ import { openModal } from "@/features/modal/modalSlice";
 import CreditNoteDetails from "./CreditNoteDetails";
 
 export default function CreditNoteActionsMenu({ note }) {
-  console.log("CreditNoteActionsMenu",note);
-  
+  console.log("CreditNoteActionsMenu", note);
+
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
   const dispatch = useDispatch();

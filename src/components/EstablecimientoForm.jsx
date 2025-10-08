@@ -18,14 +18,10 @@ export default function EstablecimientoForm({ establishment, setEstablishment, d
           ? "#3b82f6"
           : "#2563eb"
         : darkMode
-        ? "#374151"
-        : "#d1d5db",
+          ? "#374151"
+          : "#d1d5db",
       borderRadius: "0.5rem",
-      boxShadow: state.isFocused
-        ? darkMode
-          ? "0 0 0 2px #2563eb"
-          : "0 0 0 2px #93c5fd"
-        : "none",
+      boxShadow: state.isFocused ? (darkMode ? "0 0 0 2px #2563eb" : "0 0 0 2px #93c5fd") : "none",
       "&:hover": {
         borderColor: darkMode ? "#60a5fa" : "#2563eb",
       },
@@ -45,8 +41,8 @@ export default function EstablecimientoForm({ establishment, setEstablishment, d
           ? "#2563eb"
           : "#bfdbfe"
         : darkMode
-        ? "#1f2937"
-        : "#ffffff",
+          ? "#1f2937"
+          : "#ffffff",
       color: darkMode ? "#f9fafb" : "#111827",
       cursor: "pointer",
       padding: "10px 12px",
@@ -68,7 +64,6 @@ export default function EstablecimientoForm({ establishment, setEstablishment, d
   return (
     <div className="w-full flex justify-center">
       <div className="  rounded-lg ">
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Nombre */}
           <div>
@@ -76,9 +71,7 @@ export default function EstablecimientoForm({ establishment, setEstablishment, d
             <input
               className="w-full border rounded-lg p-2 bg-white dark:bg-gray-700 dark:text-white"
               value={establishment.name}
-              onChange={(e) =>
-                setEstablishment({ ...establishment, name: e.target.value })
-              }
+              onChange={(e) => setEstablishment({ ...establishment, name: e.target.value })}
             />
           </div>
 
@@ -88,9 +81,7 @@ export default function EstablecimientoForm({ establishment, setEstablishment, d
             <input
               className="w-full border rounded-lg p-2 bg-white dark:bg-gray-700 dark:text-white"
               value={establishment.address}
-              onChange={(e) =>
-                setEstablishment({ ...establishment, address: e.target.value })
-              }
+              onChange={(e) => setEstablishment({ ...establishment, address: e.target.value })}
             />
           </div>
 
@@ -100,9 +91,7 @@ export default function EstablecimientoForm({ establishment, setEstablishment, d
             <input
               className="w-full border rounded-lg p-2 bg-white dark:bg-gray-700 dark:text-white"
               value={establishment.phone}
-              onChange={(e) =>
-                setEstablishment({ ...establishment, phone: e.target.value })
-              }
+              onChange={(e) => setEstablishment({ ...establishment, phone: e.target.value })}
             />
           </div>
 
@@ -112,9 +101,7 @@ export default function EstablecimientoForm({ establishment, setEstablishment, d
             <input
               className="w-full border rounded-lg p-2 bg-white dark:bg-gray-700 dark:text-white"
               value={establishment.email}
-              onChange={(e) =>
-                setEstablishment({ ...establishment, email: e.target.value })
-              }
+              onChange={(e) => setEstablishment({ ...establishment, email: e.target.value })}
             />
           </div>
 
@@ -124,9 +111,7 @@ export default function EstablecimientoForm({ establishment, setEstablishment, d
             <Select
               styles={customStyles}
               options={municipiosOptions}
-              value={municipiosOptions.find(
-                (opt) => opt.value === establishment.municipality_id
-              )}
+              value={municipiosOptions.find((opt) => opt.value === establishment.municipality_id)}
               onChange={(option) =>
                 setEstablishment({
                   ...establishment,

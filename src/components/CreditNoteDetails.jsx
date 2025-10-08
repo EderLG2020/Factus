@@ -5,9 +5,7 @@ export default function CreditNoteDetails({ note }) {
     <div className="space-y-4 text-sm">
       {/* Encabezado */}
       <div className="border-b pb-2">
-        <h2 className="text-lg font-semibold">
-          Nota de Crédito - {note.number}
-        </h2>
+        <h2 className="text-lg font-semibold">Nota de Crédito - {note.number}</h2>
         <p className="text-gray-500">Referencia: {note.reference_code}</p>
       </div>
 

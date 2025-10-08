@@ -101,3 +101,8 @@ export const deleteNumberingRange = async (id) => {
   const { data } = await api.delete(`/v1/numbering-ranges/${id}`);
   return data.data;
 };
+
+export const deleteFactureNoValidate = async (reference_code) => {
+  const { data } = await api.delete(`/v1/bills/destroy/reference/${reference_code}`);
+  return data.data;
+};
